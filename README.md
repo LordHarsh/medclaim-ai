@@ -92,27 +92,27 @@ Each rule is one class in `worker/agents/evaluators/`. Adding a rule means writi
 
 Twelve test cases (`resources/test_cases.json`) cover document problems, clean approvals, waiting periods, exclusions, limits, fraud and a simulated component failure. The test runner at `/admin/eval` submits them through the real queue and worker, and freezes "today" per case so the 2024 dates in the documents still satisfy the 30-day submission rule.
 
-Results of the full run recorded on 1 June 2026 (the same run the `/demo` page replays):
+Results of the full run recorded on 28 November 2026 (the same run the `/demo` page replays):
 
 | Case | Scenario | Expected | Got | Time |
 |------|----------|----------|-----|------|
-| TC001 | Two prescriptions, no bill | Stop, name the missing document | Stopped: `WRONG_DOCUMENTS`, asks for the hospital bill | 38s |
-| TC002 | Unreadable bill | Stop, ask for a re-upload | Stopped, but the reason given was `WRONG_DOCUMENTS` rather than unreadable | 37s |
-| TC003 | Bill and prescription for different patients | Stop, name both patients | Stopped: `PATIENT_MISMATCH` | 41s |
-| TC004 | Clean consultation | Approved, Rs. 1,350 | Approved, Rs. 1,350 (confidence 0.85, see note) | 74s |
-| TC005 | Diabetes inside the 90-day waiting period | Rejected | Rejected: `WAITING_PERIOD` | 58s |
-| TC006 | Root canal plus teeth whitening | Partial, Rs. 8,000 | Partial, Rs. 8,000 | 31s |
-| TC007 | MRI without pre-authorisation | Rejected | Rejected: `PRE_AUTH_MISSING` | 74s |
-| TC008 | Above the per-claim limit | Rejected | Rejected: `PER_CLAIM_EXCEEDED` | 52s |
-| TC009 | Fourth claim in one day | Manual review | Manual review (fraud score 0.572) | 63s |
-| TC010 | Network hospital | Approved, Rs. 3,240 | Approved, Rs. 3,240 | 46s |
-| TC011 | One component fails | Approved, flagged as degraded | Approved at full confidence: the failure was never triggered (see note) | 61s |
-| TC012 | Excluded treatment | Rejected | Rejected: `EXCLUDED_CONDITION` | 74s |
+| TC001 | Two prescriptions, no bill | Stop, name the missing document | Stopped: `WRONG_DOCUMENTS`, asks for the hospital bill | 16s |
+| TC002 | Unreadable bill | Stop, ask for a re-upload | Stopped, but the reason given was `WRONG_DOCUMENTS` rather than unreadable | 17s |
+| TC003 | Bill and prescription for different patients | Stop, name both patients | Stopped: `PATIENT_MISMATCH` | 16s |
+| TC004 | Clean consultation | Approved, Rs. 1,350 | Approved, Rs. 1,350 | 46s |
+| TC005 | Diabetes inside the 90-day waiting period | Rejected | Rejected: `WAITING_PERIOD` | 56s |
+| TC006 | Root canal plus teeth whitening | Partial, Rs. 8,000 | Partial, Rs. 8,000 | 21s |
+| TC007 | MRI without pre-authorisation | Rejected | Rejected: `PRE_AUTH_MISSING` | 66s |
+| TC008 | Above the per-claim limit | Rejected | Rejected: `PER_CLAIM_EXCEEDED` | 37s |
+| TC009 | Fourth claim in one day | Manual review | Manual review (fraud score 0.572) | 75s |
+| TC010 | Network hospital | Approved, Rs. 3,240 | Approved, Rs. 3,240 | 50s |
+| TC011 | One component fails | Approved, flagged as degraded | Approved, Rs. 4,000, fraud detection marked degraded, confidence 0.80 | 49s |
+| TC012 | Excluded treatment | Rejected | Rejected: `EXCLUDED_CONDITION` | 65s |
 
 Notes on that run:
 
-- **TC011 did not test what it claims to.** The web copy of the test case had lost the `simulate_component_failure` flag, so the worker processed the claim normally. The flag is restored in `web/src/app/admin/eval/test-data.ts`; the degradation path has no recorded end-to-end run in this table.
-- **TC004 and TC010 picked up a fraud signal they should not have.** The cases reuse the same members, so earlier cases in the same run counted as "claims on the same day" and took 0.10 off the confidence. The amounts are right. The runner now tells the worker which history belongs to each case, so later runs are isolated.
+- **TC002 is the one miss.** The pipeline stops and asks for a new upload, which is the right outcome, but it classes the blurry bill as an unknown document type instead of reporting it as unreadable.
+- **The times are processing time only.** For this run the worker was invoked directly with the same message the queue delivers, so they leave out time spent waiting in SQS.
 - These are single runs, not averages. The two LLM-backed rules and the vision steps can vary between runs.
 
 ## What is not done
