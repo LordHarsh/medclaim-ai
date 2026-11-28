@@ -367,7 +367,7 @@
     {
       "case_id": "TC011",
       "case_name": "Component Failure: Graceful Degradation",
-      "description": "One component of your system fails mid-processing (simulate with the flag below). The overall pipeline must continue, produce a decision, and make the failure visible in the output with an appropriately reduced confidence score.",
+      "description": "One component fails mid-processing (simulate with the flag below). The overall pipeline must continue, produce a decision, and make the failure visible in the output with an appropriately reduced confidence score.",
       "input": {
         "member_id": "EMP006",
         "policy_id": "PLUM_GHI_2024",
