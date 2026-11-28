@@ -96,18 +96,18 @@ Results of the full run recorded on 28 November 2026 (the same run the `/demo` p
 
 | Case | Scenario | Expected | Got | Time |
 |------|----------|----------|-----|------|
-| TC001 | Two prescriptions, no bill | Stop, name the missing document | Stopped: `WRONG_DOCUMENTS`, asks for the hospital bill | 16s |
-| TC002 | Unreadable bill | Stop, ask for a re-upload | Stopped, but the reason given was `WRONG_DOCUMENTS` rather than unreadable | 17s |
-| TC003 | Bill and prescription for different patients | Stop, name both patients | Stopped: `PATIENT_MISMATCH` | 16s |
-| TC004 | Clean consultation | Approved, Rs. 1,350 | Approved, Rs. 1,350 | 46s |
-| TC005 | Diabetes inside the 90-day waiting period | Rejected | Rejected: `WAITING_PERIOD` | 56s |
-| TC006 | Root canal plus teeth whitening | Partial, Rs. 8,000 | Partial, Rs. 8,000 | 21s |
-| TC007 | MRI without pre-authorisation | Rejected | Rejected: `PRE_AUTH_MISSING` | 66s |
-| TC008 | Above the per-claim limit | Rejected | Rejected: `PER_CLAIM_EXCEEDED` | 37s |
-| TC009 | Fourth claim in one day | Manual review | Manual review (fraud score 0.572) | 75s |
-| TC010 | Network hospital | Approved, Rs. 3,240 | Approved, Rs. 3,240 | 50s |
-| TC011 | One component fails | Approved, flagged as degraded | Approved, Rs. 4,000, fraud detection marked degraded, confidence 0.80 | 49s |
-| TC012 | Excluded treatment | Rejected | Rejected: `EXCLUDED_CONDITION` | 65s |
+| TC001 | Two prescriptions, no bill | Stop, name the missing document | Stopped: `WRONG_DOCUMENTS`, asks for the hospital bill | 34s |
+| TC002 | Unreadable bill | Stop, ask for a re-upload | Stopped, but the reason given was `WRONG_DOCUMENTS` rather than unreadable | 18s |
+| TC003 | Bill and prescription for different patients | Stop, name both patients | Stopped: `PATIENT_MISMATCH` | 15s |
+| TC004 | Clean consultation | Approved, Rs. 1,350 | Approved, Rs. 1,350 | 47s |
+| TC005 | Diabetes inside the 90-day waiting period | Rejected | Rejected: `WAITING_PERIOD` | 49s |
+| TC006 | Root canal plus teeth whitening | Partial, Rs. 8,000 | Partial, Rs. 8,000 | 19s |
+| TC007 | MRI without pre-authorisation | Rejected | Rejected: `PRE_AUTH_MISSING` | 55s |
+| TC008 | Above the per-claim limit | Rejected | Rejected: `PER_CLAIM_EXCEEDED` | 34s |
+| TC009 | Fourth claim in one day | Manual review | Manual review (fraud score 0.572) | 38s |
+| TC010 | Network hospital | Approved, Rs. 3,240 | Approved, Rs. 3,240 | 45s |
+| TC011 | One component fails | Approved, flagged as degraded | Approved, Rs. 4,000, fraud detection marked degraded, confidence 0.80 | 47s |
+| TC012 | Excluded treatment | Rejected | Rejected: `EXCLUDED_CONDITION` | 64s |
 
 Notes on that run:
 

@@ -1,7 +1,7 @@
 {
   "TC001": {
-    "recorded_at": "2026-11-28T14:09:25.901986Z",
-    "duration_ms": 15809,
+    "recorded_at": "2026-11-28T15:50:29.087530Z",
+    "duration_ms": 33522,
     "status": "NEEDS_REUPLOAD",
     "decision": null,
     "approved_amount": null,
@@ -10,8 +10,146 @@
     "rejection_reasons": [],
     "error_message": "You uploaded documents classified as [PRESCRIPTION], but a CONSULTATION claim requires [PRESCRIPTION, HOSPITAL_BILL]. Please upload your HOSPITAL_BILL.",
     "trace": {
+      "path": [
+        "doc_verify",
+        "persist_early_stop"
+      ],
+      "graph": {
+        "edges": [
+          {
+            "to": "doc_verify",
+            "from": "__start__",
+            "conditional": false
+          },
+          {
+            "to": "policy_engine",
+            "from": "doc_extract",
+            "conditional": false
+          },
+          {
+            "to": "doc_extract",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_early_stop",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_result",
+            "from": "final_decision",
+            "conditional": false
+          },
+          {
+            "to": "final_decision",
+            "from": "fraud_detection",
+            "conditional": false
+          },
+          {
+            "to": "fraud_detection",
+            "from": "policy_engine",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_early_stop",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_result",
+            "conditional": false
+          }
+        ],
+        "nodes": [
+          {
+            "id": "doc_verify",
+            "step": "DOCUMENT_VERIFICATION",
+            "reads": [
+              "documents",
+              "category",
+              "member",
+              "policy"
+            ],
+            "writes": [
+              "doc_verification"
+            ],
+            "critical": true
+          },
+          {
+            "id": "doc_extract",
+            "step": "DOCUMENT_EXTRACTION",
+            "reads": [
+              "documents",
+              "doc_verification"
+            ],
+            "writes": [
+              "extracted_data"
+            ],
+            "critical": false
+          },
+          {
+            "id": "policy_engine",
+            "step": "POLICY_ENGINE",
+            "reads": [
+              "extracted_data",
+              "member",
+              "policy",
+              "claimed_amount",
+              "treatment_date",
+              "ytd_approved_total"
+            ],
+            "writes": [
+              "policy_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "fraud_detection",
+            "step": "FRAUD_DETECTION",
+            "reads": [
+              "claim_history",
+              "extracted_data",
+              "doc_verification",
+              "claimed_amount",
+              "treatment_date"
+            ],
+            "writes": [
+              "fraud_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "final_decision",
+            "step": "FINAL_DECISION",
+            "reads": [
+              "policy_evaluation",
+              "fraud_evaluation",
+              "extracted_data",
+              "doc_verification",
+              "degraded_steps"
+            ],
+            "writes": [
+              "final_decision"
+            ],
+            "critical": false
+          },
+          {
+            "id": "persist_result",
+            "step": null,
+            "critical": false
+          },
+          {
+            "id": "persist_early_stop",
+            "step": null,
+            "critical": false
+          }
+        ]
+      },
       "steps": [
         {
+          "node": "doc_verify",
           "status": "COMPLETED",
           "details": {
             "verified": false,
@@ -46,17 +184,18 @@
           },
           "summary": "Document verification completed",
           "step_name": "DOCUMENT_VERIFICATION",
-          "step_order": 1
+          "step_order": 1,
+          "duration_ms": 13239
         }
       ],
       "degraded": false,
-      "pipeline_version": "1.0.0",
+      "pipeline_version": "1.1.0",
       "degradation_notes": []
     }
   },
   "TC004": {
-    "recorded_at": "2026-11-28T14:10:30.947325Z",
-    "duration_ms": 46009,
+    "recorded_at": "2026-11-28T15:51:42.901471Z",
+    "duration_ms": 46842,
     "status": "COMPLETED",
     "decision": "APPROVED",
     "approved_amount": 1350.0,
@@ -65,8 +204,150 @@
     "rejection_reasons": [],
     "error_message": null,
     "trace": {
+      "path": [
+        "doc_verify",
+        "doc_extract",
+        "policy_engine",
+        "fraud_detection",
+        "final_decision",
+        "persist_result"
+      ],
+      "graph": {
+        "edges": [
+          {
+            "to": "doc_verify",
+            "from": "__start__",
+            "conditional": false
+          },
+          {
+            "to": "policy_engine",
+            "from": "doc_extract",
+            "conditional": false
+          },
+          {
+            "to": "doc_extract",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_early_stop",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_result",
+            "from": "final_decision",
+            "conditional": false
+          },
+          {
+            "to": "final_decision",
+            "from": "fraud_detection",
+            "conditional": false
+          },
+          {
+            "to": "fraud_detection",
+            "from": "policy_engine",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_early_stop",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_result",
+            "conditional": false
+          }
+        ],
+        "nodes": [
+          {
+            "id": "doc_verify",
+            "step": "DOCUMENT_VERIFICATION",
+            "reads": [
+              "documents",
+              "category",
+              "member",
+              "policy"
+            ],
+            "writes": [
+              "doc_verification"
+            ],
+            "critical": true
+          },
+          {
+            "id": "doc_extract",
+            "step": "DOCUMENT_EXTRACTION",
+            "reads": [
+              "documents",
+              "doc_verification"
+            ],
+            "writes": [
+              "extracted_data"
+            ],
+            "critical": false
+          },
+          {
+            "id": "policy_engine",
+            "step": "POLICY_ENGINE",
+            "reads": [
+              "extracted_data",
+              "member",
+              "policy",
+              "claimed_amount",
+              "treatment_date",
+              "ytd_approved_total"
+            ],
+            "writes": [
+              "policy_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "fraud_detection",
+            "step": "FRAUD_DETECTION",
+            "reads": [
+              "claim_history",
+              "extracted_data",
+              "doc_verification",
+              "claimed_amount",
+              "treatment_date"
+            ],
+            "writes": [
+              "fraud_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "final_decision",
+            "step": "FINAL_DECISION",
+            "reads": [
+              "policy_evaluation",
+              "fraud_evaluation",
+              "extracted_data",
+              "doc_verification",
+              "degraded_steps"
+            ],
+            "writes": [
+              "final_decision"
+            ],
+            "critical": false
+          },
+          {
+            "id": "persist_result",
+            "step": null,
+            "critical": false
+          },
+          {
+            "id": "persist_early_stop",
+            "step": null,
+            "critical": false
+          }
+        ]
+      },
       "steps": [
         {
+          "node": "doc_verify",
           "status": "COMPLETED",
           "details": {
             "verified": true,
@@ -76,9 +357,7 @@
                 "is_readable": true,
                 "detected_type": "HOSPITAL_BILL",
                 "quality_score": 1.0,
-                "quality_issues": [
-                  "STAMP_OVER_TEXT"
-                ],
+                "quality_issues": [],
                 "patient_name_found": "Rajesh Kumar",
                 "classification_confidence": 1.0
               },
@@ -101,9 +380,11 @@
           },
           "summary": "Document verification completed",
           "step_name": "DOCUMENT_VERIFICATION",
-          "step_order": 1
+          "step_order": 1,
+          "duration_ms": 10878
         },
         {
+          "node": "doc_extract",
           "status": "COMPLETED",
           "details": {
             "lab_report": null,
@@ -111,23 +392,23 @@
               "date": "2024-11-01",
               "diagnosis": [
                 "Viral Fever",
-                "Viral Fever (atypical)"
+                "Viral Fever (total for 2)"
               ],
               "medicines": [
                 {
                   "name": "Paraccetamol",
                   "dosage": null,
-                  "duration": null,
-                  "frequency": "1-1-1"
+                  "duration": "0 days",
+                  "frequency": "1-1-1 x x (after food)"
                 },
                 {
-                  "name": "Vitamin C",
+                  "name": "Tab Vitamin C",
                   "dosage": "500mg",
                   "duration": "0 days",
                   "frequency": null
                 },
                 {
-                  "name": "Paracetamol",
+                  "name": "Tab Paracetamol",
                   "dosage": "650mg",
                   "duration": "7 days",
                   "frequency": "0-0-1"
@@ -140,24 +421,45 @@
               "hospital_name": "City Clinic",
               "tests_ordered": [
                 "CBC",
-                "Dæ",
+                "Dae",
                 "Dengue NS1 Antigen"
               ],
               "patient_gender": "Male",
               "field_confidences": {
                 "date": 1.0,
-                "diagnosis": 0.9,
-                "medicines": {
-                  "Vitamin C": 1.0,
-                  "Paracetamol": 1.0,
-                  "Paraccetamol": 1.0
+                "diagnosis": {
+                  "Viral Fever": 1.0,
+                  "Viral Fever (total for 2)": 0.8
                 },
-                "treatment": null,
+                "medicines": [
+                  {
+                    "name": 1.0,
+                    "dosage": null,
+                    "duration": 0.9,
+                    "frequency": 0.9
+                  },
+                  {
+                    "name": 1.0,
+                    "dosage": 1.0,
+                    "duration": 0.9,
+                    "frequency": null
+                  },
+                  {
+                    "name": 1.0,
+                    "dosage": 1.0,
+                    "duration": 1.0,
+                    "frequency": 1.0
+                  }
+                ],
                 "doctor_name": 1.0,
                 "patient_age": 1.0,
                 "patient_name": 1.0,
                 "hospital_name": 1.0,
-                "tests_ordered": 0.9,
+                "tests_ordered": {
+                  "CBC": 1.0,
+                  "Dae": 0.8,
+                  "Dengue NS1 Antigen": 1.0
+                },
                 "patient_gender": 1.0,
                 "doctor_registration": 1.0,
                 "doctor_specialization": 1.0
@@ -188,11 +490,7 @@
               "field_confidences": {
                 "date": 1.0,
                 "total": 1.0,
-                "line_items": {
-                  "0": 0.8,
-                  "1": 1.0,
-                  "2": 1.0
-                },
+                "line_items": 1.0,
                 "bill_number": 1.0,
                 "patient_name": 1.0,
                 "hospital_name": 1.0
@@ -203,9 +501,11 @@
           },
           "summary": "Data extraction completed",
           "step_name": "DOCUMENT_EXTRACTION",
-          "step_order": 2
+          "step_order": 2,
+          "duration_ms": 26028
         },
         {
+          "node": "policy_engine",
           "status": "COMPLETED",
           "details": {
             "eligible": true,
@@ -291,9 +591,11 @@
           },
           "summary": "Policy evaluation completed",
           "step_name": "POLICY_ENGINE",
-          "step_order": 3
+          "step_order": 3,
+          "duration_ms": 2225
         },
         {
+          "node": "fraud_detection",
           "status": "COMPLETED",
           "details": {
             "signals": [],
@@ -303,13 +605,15 @@
           },
           "summary": "Fraud detection completed",
           "step_name": "FRAUD_DETECTION",
-          "step_order": 4
+          "step_order": 4,
+          "duration_ms": 0
         },
         {
+          "node": "final_decision",
           "status": "COMPLETED",
           "details": {
             "decision": "APPROVED",
-            "ops_summary": "APPROVED: Rs. 1350.0 final (original/eligible Rs. 1500.0, no network discount, 10% copay = Rs. 150.0). Confidence 0.95, fraud score 0.0, no fraud signals or degraded steps.",
+            "ops_summary": "APPROVED at Rs. 1350.0 (original/eligible Rs. 1500.0, no network discount, 10% copay Rs. 150.0). Confidence 0.95, fraud score 0.0 with no signals, no degraded steps, so no flags.",
             "user_message": "Good news! Your claim has been approved for Rs. 1350.0 after a 10% co-pay of Rs. 150.0 was applied to the eligible amount of Rs. 1500.0.",
             "approved_amount": 1350.0,
             "recommendations": [],
@@ -332,13 +636,14 @@
           },
           "summary": "Final decision rendered",
           "step_name": "FINAL_DECISION",
-          "step_order": 5
+          "step_order": 5,
+          "duration_ms": 2255
         }
       ],
       "degraded": false,
       "final_decision": {
         "decision": "APPROVED",
-        "ops_summary": "APPROVED: Rs. 1350.0 final (original/eligible Rs. 1500.0, no network discount, 10% copay = Rs. 150.0). Confidence 0.95, fraud score 0.0, no fraud signals or degraded steps.",
+        "ops_summary": "APPROVED at Rs. 1350.0 (original/eligible Rs. 1500.0, no network discount, 10% copay Rs. 150.0). Confidence 0.95, fraud score 0.0 with no signals, no degraded steps, so no flags.",
         "user_message": "Good news! Your claim has been approved for Rs. 1350.0 after a 10% co-pay of Rs. 150.0 was applied to the eligible amount of Rs. 1500.0.",
         "approved_amount": 1350.0,
         "recommendations": [],
@@ -359,13 +664,13 @@
         },
         "confidence_deductions": []
       },
-      "pipeline_version": "1.0.0",
+      "pipeline_version": "1.1.0",
       "degradation_notes": []
     }
   },
   "TC005": {
-    "recorded_at": "2026-11-28T14:11:21.277780Z",
-    "duration_ms": 55585,
+    "recorded_at": "2026-11-28T15:52:32.345264Z",
+    "duration_ms": 49259,
     "status": "COMPLETED",
     "decision": "REJECTED",
     "approved_amount": null,
@@ -376,8 +681,150 @@
     ],
     "error_message": null,
     "trace": {
+      "path": [
+        "doc_verify",
+        "doc_extract",
+        "policy_engine",
+        "fraud_detection",
+        "final_decision",
+        "persist_result"
+      ],
+      "graph": {
+        "edges": [
+          {
+            "to": "doc_verify",
+            "from": "__start__",
+            "conditional": false
+          },
+          {
+            "to": "policy_engine",
+            "from": "doc_extract",
+            "conditional": false
+          },
+          {
+            "to": "doc_extract",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_early_stop",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_result",
+            "from": "final_decision",
+            "conditional": false
+          },
+          {
+            "to": "final_decision",
+            "from": "fraud_detection",
+            "conditional": false
+          },
+          {
+            "to": "fraud_detection",
+            "from": "policy_engine",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_early_stop",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_result",
+            "conditional": false
+          }
+        ],
+        "nodes": [
+          {
+            "id": "doc_verify",
+            "step": "DOCUMENT_VERIFICATION",
+            "reads": [
+              "documents",
+              "category",
+              "member",
+              "policy"
+            ],
+            "writes": [
+              "doc_verification"
+            ],
+            "critical": true
+          },
+          {
+            "id": "doc_extract",
+            "step": "DOCUMENT_EXTRACTION",
+            "reads": [
+              "documents",
+              "doc_verification"
+            ],
+            "writes": [
+              "extracted_data"
+            ],
+            "critical": false
+          },
+          {
+            "id": "policy_engine",
+            "step": "POLICY_ENGINE",
+            "reads": [
+              "extracted_data",
+              "member",
+              "policy",
+              "claimed_amount",
+              "treatment_date",
+              "ytd_approved_total"
+            ],
+            "writes": [
+              "policy_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "fraud_detection",
+            "step": "FRAUD_DETECTION",
+            "reads": [
+              "claim_history",
+              "extracted_data",
+              "doc_verification",
+              "claimed_amount",
+              "treatment_date"
+            ],
+            "writes": [
+              "fraud_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "final_decision",
+            "step": "FINAL_DECISION",
+            "reads": [
+              "policy_evaluation",
+              "fraud_evaluation",
+              "extracted_data",
+              "doc_verification",
+              "degraded_steps"
+            ],
+            "writes": [
+              "final_decision"
+            ],
+            "critical": false
+          },
+          {
+            "id": "persist_result",
+            "step": null,
+            "critical": false
+          },
+          {
+            "id": "persist_early_stop",
+            "step": null,
+            "critical": false
+          }
+        ]
+      },
       "steps": [
         {
+          "node": "doc_verify",
           "status": "COMPLETED",
           "details": {
             "verified": true,
@@ -410,22 +857,27 @@
           },
           "summary": "Document verification completed",
           "step_name": "DOCUMENT_VERIFICATION",
-          "step_order": 1
+          "step_order": 1,
+          "duration_ms": 12798
         },
         {
+          "node": "doc_extract",
           "status": "COMPLETED",
           "details": {
             "lab_report": null,
             "prescription": {
               "date": "2024-10-15",
               "diagnosis": [
-                "Type 2 Diabetes Mellitus - Nagneus (T2DM)"
+                "Type 2 Diabetes Mellitus (T2DM)",
+                "Increased stiart",
+                "urination",
+                "fatigue"
               ],
               "medicines": [
                 {
                   "name": "Metformin",
                   "dosage": "500mg",
-                  "duration": "30ys",
+                  "duration": "30 days",
                   "frequency": "1-0-1"
                 },
                 {
@@ -435,7 +887,7 @@
                   "frequency": "1-0"
                 }
               ],
-              "treatment": null,
+              "treatment": "Diet control, regular exercise, monitor fasting sugar",
               "doctor_name": "Dr. Sunil Mehta",
               "patient_age": 42,
               "patient_name": "Vikram Joshi",
@@ -447,24 +899,24 @@
               "patient_gender": null,
               "field_confidences": {
                 "date": 1.0,
-                "diagnosis": 1.0,
+                "diagnosis": 0.9,
                 "medicines": {
                   "Metformin": 1.0,
                   "Glimepiride": 1.0,
-                  "Metformin.dosage": 1.0,
-                  "Glimepiride.dosage": 1.0,
-                  "Metformin.duration": 1.0,
-                  "Metformin.frequency": 1.0,
-                  "Glimepiride.duration": 0.0,
-                  "Glimepiride.frequency": 1.0
+                  "Metformin_dosage": 1.0,
+                  "Glimepiride_dosage": 1.0,
+                  "Metformin_duration": 0.9,
+                  "Metformin_frequency": 1.0,
+                  "Glimepiride_duration": null,
+                  "Glimepiride_frequency": 1.0
                 },
-                "treatment": 0.0,
+                "treatment": 1.0,
                 "doctor_name": 1.0,
                 "patient_age": 1.0,
                 "patient_name": 1.0,
                 "hospital_name": 1.0,
-                "tests_ordered": 0.9,
-                "patient_gender": 0.0,
+                "tests_ordered": 1.0,
+                "patient_gender": null,
                 "doctor_registration": 1.0,
                 "doctor_specialization": 1.0
               },
@@ -476,10 +928,6 @@
               "total": 3000.0,
               "line_items": [
                 {
-                  "amount": 1000.0,
-                  "description": "Consultation Fee"
-                },
-                {
                   "amount": 1500.0,
                   "description": "HbA1c Test (Specialist)"
                 },
@@ -489,11 +937,7 @@
                 },
                 {
                   "amount": 300.0,
-                  "description": "Post-Prandial Blood Sugar"
-                },
-                {
-                  "amount": 0.0,
-                  "description": "Urine Routine"
+                  "description": "Post-Prardial Blood Sugar"
                 }
               ],
               "bill_number": "MDTC/24/03456",
@@ -502,19 +946,14 @@
               "field_confidences": {
                 "date": 1.0,
                 "total": 1.0,
+                "line_items": {
+                  "HbA1c Test (Specialist)": 1.0,
+                  "Fasting Blood Sugar Test": 1.0,
+                  "Post-Prardial Blood Sugar": 1.0
+                },
                 "bill_number": 1.0,
                 "patient_name": 1.0,
-                "hospital_name": 1.0,
-                "line_items_Urine Routine_amount": 0.3,
-                "line_items_Consultation Fee_amount": 0.3,
-                "line_items_Urine Routine_description": 1.0,
-                "line_items_Consultation Fee_description": 1.0,
-                "line_items_HbA1c Test (Specialist)_amount": 1.0,
-                "line_items_Fasting Blood Sugar Test_amount": 1.0,
-                "line_items_Post-Prandial Blood Sugar_amount": 1.0,
-                "line_items_HbA1c Test (Specialist)_description": 1.0,
-                "line_items_Fasting Blood Sugar Test_description": 1.0,
-                "line_items_Post-Prandial Blood Sugar_description": 1.0
+                "hospital_name": 1.0
               }
             },
             "pharmacy_bill": null,
@@ -522,9 +961,11 @@
           },
           "summary": "Data extraction completed",
           "step_name": "DOCUMENT_EXTRACTION",
-          "step_order": 2
+          "step_order": 2,
+          "duration_ms": 27178
         },
         {
+          "node": "policy_engine",
           "status": "COMPLETED",
           "details": {
             "eligible": false,
@@ -571,9 +1012,11 @@
           },
           "summary": "Policy evaluation completed",
           "step_name": "POLICY_ENGINE",
-          "step_order": 3
+          "step_order": 3,
+          "duration_ms": 1147
         },
         {
+          "node": "fraud_detection",
           "status": "COMPLETED",
           "details": {
             "signals": [],
@@ -583,14 +1026,16 @@
           },
           "summary": "Fraud detection completed",
           "step_name": "FRAUD_DETECTION",
-          "step_order": 4
+          "step_order": 4,
+          "duration_ms": 0
         },
         {
+          "node": "final_decision",
           "status": "COMPLETED",
           "details": {
             "decision": "REJECTED",
-            "ops_summary": "REJECTED (confidence 0.95): CONDITION_WAITING_PERIOD failed. Diabetes has a 90-day waiting period, member enrolled 44 days, eligible from 2024-11-30. Fraud score 0.0, no fraud signals, no degraded steps.",
-            "user_message": "We're sorry, but your claim couldn't be approved because diabetes has a 90-day waiting period under your policy, and you've been enrolled for 44 days. You'll be eligible for diabetes-related claims from 30 November 2024, and you're welcome to submit a new claim for this condition after that date.",
+            "ops_summary": "REJECTED (confidence 0.95): failed rule CONDITION_WAITING_PERIOD, diabetes 90-day waiting period, member enrolled 44 days, eligible from 2024-11-30. Fraud score 0.0, no fraud signals, no degraded steps.",
+            "user_message": "We're sorry, but your claim couldn't be approved because diabetes has a 90-day waiting period under your policy, and you've been enrolled for 44 days. You'll be eligible for diabetes-related claims from 30 November 2024, and you can submit a new claim for this condition after that date.",
             "approved_amount": null,
             "recommendations": [],
             "confidence_score": 0.95,
@@ -603,14 +1048,15 @@
           },
           "summary": "Final decision rendered",
           "step_name": "FINAL_DECISION",
-          "step_order": 5
+          "step_order": 5,
+          "duration_ms": 2749
         }
       ],
       "degraded": false,
       "final_decision": {
         "decision": "REJECTED",
-        "ops_summary": "REJECTED (confidence 0.95): CONDITION_WAITING_PERIOD failed. Diabetes has a 90-day waiting period, member enrolled 44 days, eligible from 2024-11-30. Fraud score 0.0, no fraud signals, no degraded steps.",
-        "user_message": "We're sorry, but your claim couldn't be approved because diabetes has a 90-day waiting period under your policy, and you've been enrolled for 44 days. You'll be eligible for diabetes-related claims from 30 November 2024, and you're welcome to submit a new claim for this condition after that date.",
+        "ops_summary": "REJECTED (confidence 0.95): failed rule CONDITION_WAITING_PERIOD, diabetes 90-day waiting period, member enrolled 44 days, eligible from 2024-11-30. Fraud score 0.0, no fraud signals, no degraded steps.",
+        "user_message": "We're sorry, but your claim couldn't be approved because diabetes has a 90-day waiting period under your policy, and you've been enrolled for 44 days. You'll be eligible for diabetes-related claims from 30 November 2024, and you can submit a new claim for this condition after that date.",
         "approved_amount": null,
         "recommendations": [],
         "confidence_score": 0.95,
@@ -621,13 +1067,13 @@
         "calculation_breakdown": null,
         "confidence_deductions": []
       },
-      "pipeline_version": "1.0.0",
+      "pipeline_version": "1.1.0",
       "degradation_notes": []
     }
   },
   "TC006": {
-    "recorded_at": "2026-11-28T14:12:23.054468Z",
-    "duration_ms": 21431,
+    "recorded_at": "2026-11-28T15:53:25.918750Z",
+    "duration_ms": 19036,
     "status": "COMPLETED",
     "decision": "PARTIAL",
     "approved_amount": 8000.0,
@@ -636,8 +1082,150 @@
     "rejection_reasons": [],
     "error_message": null,
     "trace": {
+      "path": [
+        "doc_verify",
+        "doc_extract",
+        "policy_engine",
+        "fraud_detection",
+        "final_decision",
+        "persist_result"
+      ],
+      "graph": {
+        "edges": [
+          {
+            "to": "doc_verify",
+            "from": "__start__",
+            "conditional": false
+          },
+          {
+            "to": "policy_engine",
+            "from": "doc_extract",
+            "conditional": false
+          },
+          {
+            "to": "doc_extract",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_early_stop",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_result",
+            "from": "final_decision",
+            "conditional": false
+          },
+          {
+            "to": "final_decision",
+            "from": "fraud_detection",
+            "conditional": false
+          },
+          {
+            "to": "fraud_detection",
+            "from": "policy_engine",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_early_stop",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_result",
+            "conditional": false
+          }
+        ],
+        "nodes": [
+          {
+            "id": "doc_verify",
+            "step": "DOCUMENT_VERIFICATION",
+            "reads": [
+              "documents",
+              "category",
+              "member",
+              "policy"
+            ],
+            "writes": [
+              "doc_verification"
+            ],
+            "critical": true
+          },
+          {
+            "id": "doc_extract",
+            "step": "DOCUMENT_EXTRACTION",
+            "reads": [
+              "documents",
+              "doc_verification"
+            ],
+            "writes": [
+              "extracted_data"
+            ],
+            "critical": false
+          },
+          {
+            "id": "policy_engine",
+            "step": "POLICY_ENGINE",
+            "reads": [
+              "extracted_data",
+              "member",
+              "policy",
+              "claimed_amount",
+              "treatment_date",
+              "ytd_approved_total"
+            ],
+            "writes": [
+              "policy_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "fraud_detection",
+            "step": "FRAUD_DETECTION",
+            "reads": [
+              "claim_history",
+              "extracted_data",
+              "doc_verification",
+              "claimed_amount",
+              "treatment_date"
+            ],
+            "writes": [
+              "fraud_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "final_decision",
+            "step": "FINAL_DECISION",
+            "reads": [
+              "policy_evaluation",
+              "fraud_evaluation",
+              "extracted_data",
+              "doc_verification",
+              "degraded_steps"
+            ],
+            "writes": [
+              "final_decision"
+            ],
+            "critical": false
+          },
+          {
+            "id": "persist_result",
+            "step": null,
+            "critical": false
+          },
+          {
+            "id": "persist_early_stop",
+            "step": null,
+            "critical": false
+          }
+        ]
+      },
       "steps": [
         {
+          "node": "doc_verify",
           "status": "COMPLETED",
           "details": {
             "verified": true,
@@ -661,9 +1249,11 @@
           },
           "summary": "Document verification completed",
           "step_name": "DOCUMENT_VERIFICATION",
-          "step_order": 1
+          "step_order": 1,
+          "duration_ms": 5437
         },
         {
+          "node": "doc_extract",
           "status": "COMPLETED",
           "details": {
             "lab_report": null,
@@ -698,9 +1288,11 @@
           },
           "summary": "Data extraction completed",
           "step_name": "DOCUMENT_EXTRACTION",
-          "step_order": 2
+          "step_order": 2,
+          "duration_ms": 6372
         },
         {
+          "node": "policy_engine",
           "status": "COMPLETED",
           "details": {
             "eligible": true,
@@ -799,9 +1391,11 @@
           },
           "summary": "Policy evaluation completed",
           "step_name": "POLICY_ENGINE",
-          "step_order": 3
+          "step_order": 3,
+          "duration_ms": 13
         },
         {
+          "node": "fraud_detection",
           "status": "COMPLETED",
           "details": {
             "signals": [],
@@ -811,14 +1405,16 @@
           },
           "summary": "Fraud detection completed",
           "step_name": "FRAUD_DETECTION",
-          "step_order": 4
+          "step_order": 4,
+          "duration_ms": 0
         },
         {
+          "node": "final_decision",
           "status": "COMPLETED",
           "details": {
             "decision": "PARTIAL",
-            "ops_summary": "PARTIAL: Rs. 12000 claimed, Rs. 8000 eligible and approved (Rs. 4000 deemed ineligible). No network discount or co-pay applied; fraud score 0.0 with no signals; confidence 0.95; no degraded steps.",
-            "user_message": "Your claim of Rs. 12000 has been partially approved, and the approved amount is Rs. 8000. Only Rs. 8000 of the billed amount was eligible under your policy, and no network discount or co-pay was applied.",
+            "ops_summary": "PARTIAL: Rs. 12000 claimed, Rs. 8000 eligible and approved. No network discount or copay applied. Confidence 0.95, fraud score 0.0 with no signals, no degraded steps, and no rejection reasons listed for the Rs. 4000 excluded.",
+            "user_message": "Your claim of Rs. 12,000 has been partially approved, and the approved amount is Rs. 8,000. Only Rs. 8,000 of the billed amount was eligible under your policy, so the remaining Rs. 4,000 was not covered.",
             "approved_amount": 8000.0,
             "recommendations": [],
             "confidence_score": 0.95,
@@ -853,14 +1449,15 @@
           },
           "summary": "Final decision rendered",
           "step_name": "FINAL_DECISION",
-          "step_order": 5
+          "step_order": 5,
+          "duration_ms": 2759
         }
       ],
       "degraded": false,
       "final_decision": {
         "decision": "PARTIAL",
-        "ops_summary": "PARTIAL: Rs. 12000 claimed, Rs. 8000 eligible and approved (Rs. 4000 deemed ineligible). No network discount or co-pay applied; fraud score 0.0 with no signals; confidence 0.95; no degraded steps.",
-        "user_message": "Your claim of Rs. 12000 has been partially approved, and the approved amount is Rs. 8000. Only Rs. 8000 of the billed amount was eligible under your policy, and no network discount or co-pay was applied.",
+        "ops_summary": "PARTIAL: Rs. 12000 claimed, Rs. 8000 eligible and approved. No network discount or copay applied. Confidence 0.95, fraud score 0.0 with no signals, no degraded steps, and no rejection reasons listed for the Rs. 4000 excluded.",
+        "user_message": "Your claim of Rs. 12,000 has been partially approved, and the approved amount is Rs. 8,000. Only Rs. 8,000 of the billed amount was eligible under your policy, so the remaining Rs. 4,000 was not covered.",
         "approved_amount": 8000.0,
         "recommendations": [],
         "confidence_score": 0.95,
@@ -893,13 +1490,13 @@
         },
         "confidence_deductions": []
       },
-      "pipeline_version": "1.0.0",
+      "pipeline_version": "1.1.0",
       "degradation_notes": []
     }
   },
   "TC009": {
-    "recorded_at": "2026-11-28T14:24:24.961293Z",
-    "duration_ms": 74609,
+    "recorded_at": "2026-11-28T15:55:22.404187Z",
+    "duration_ms": 38038,
     "status": "COMPLETED",
     "decision": "MANUAL_REVIEW",
     "approved_amount": null,
@@ -908,8 +1505,150 @@
     "rejection_reasons": [],
     "error_message": null,
     "trace": {
+      "path": [
+        "doc_verify",
+        "doc_extract",
+        "policy_engine",
+        "fraud_detection",
+        "final_decision",
+        "persist_result"
+      ],
+      "graph": {
+        "edges": [
+          {
+            "to": "doc_verify",
+            "from": "__start__",
+            "conditional": false
+          },
+          {
+            "to": "policy_engine",
+            "from": "doc_extract",
+            "conditional": false
+          },
+          {
+            "to": "doc_extract",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_early_stop",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_result",
+            "from": "final_decision",
+            "conditional": false
+          },
+          {
+            "to": "final_decision",
+            "from": "fraud_detection",
+            "conditional": false
+          },
+          {
+            "to": "fraud_detection",
+            "from": "policy_engine",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_early_stop",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_result",
+            "conditional": false
+          }
+        ],
+        "nodes": [
+          {
+            "id": "doc_verify",
+            "step": "DOCUMENT_VERIFICATION",
+            "reads": [
+              "documents",
+              "category",
+              "member",
+              "policy"
+            ],
+            "writes": [
+              "doc_verification"
+            ],
+            "critical": true
+          },
+          {
+            "id": "doc_extract",
+            "step": "DOCUMENT_EXTRACTION",
+            "reads": [
+              "documents",
+              "doc_verification"
+            ],
+            "writes": [
+              "extracted_data"
+            ],
+            "critical": false
+          },
+          {
+            "id": "policy_engine",
+            "step": "POLICY_ENGINE",
+            "reads": [
+              "extracted_data",
+              "member",
+              "policy",
+              "claimed_amount",
+              "treatment_date",
+              "ytd_approved_total"
+            ],
+            "writes": [
+              "policy_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "fraud_detection",
+            "step": "FRAUD_DETECTION",
+            "reads": [
+              "claim_history",
+              "extracted_data",
+              "doc_verification",
+              "claimed_amount",
+              "treatment_date"
+            ],
+            "writes": [
+              "fraud_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "final_decision",
+            "step": "FINAL_DECISION",
+            "reads": [
+              "policy_evaluation",
+              "fraud_evaluation",
+              "extracted_data",
+              "doc_verification",
+              "degraded_steps"
+            ],
+            "writes": [
+              "final_decision"
+            ],
+            "critical": false
+          },
+          {
+            "id": "persist_result",
+            "step": null,
+            "critical": false
+          },
+          {
+            "id": "persist_early_stop",
+            "step": null,
+            "critical": false
+          }
+        ]
+      },
       "steps": [
         {
+          "node": "doc_verify",
           "status": "COMPLETED",
           "details": {
             "verified": true,
@@ -942,48 +1681,42 @@
           },
           "summary": "Document verification completed",
           "step_name": "DOCUMENT_VERIFICATION",
-          "step_order": 1
+          "step_order": 1,
+          "duration_ms": 10403
         },
         {
+          "node": "doc_extract",
           "status": "COMPLETED",
           "details": {
             "lab_report": null,
             "prescription": {
               "date": null,
               "diagnosis": [
-                "Severe Severe throbbing headache R side.",
-                "photophobiie",
-                "narisaa",
                 "Migraine without aura",
-                "Migroins: Migraine without aura"
+                "Severe throbbing headache R side",
+                "Photophobia"
               ],
               "medicines": [
                 {
                   "name": "Sumatriptan",
                   "dosage": "50mg",
-                  "duration": null,
-                  "frequency": "SOS at ot of hendache (max 2 day)"
+                  "duration": "at onset of headache (max 2 days)",
+                  "frequency": "SOS"
                 },
                 {
                   "name": "Propanolol",
                   "dosage": "40mg",
-                  "duration": "x days (prophylaxcis)",
+                  "duration": "prophylactic",
                   "frequency": "1-0-1"
-                },
-                {
-                  "name": "Donperidone",
-                  "dosage": "10mg",
-                  "duration": null,
-                  "frequency": null
                 },
                 {
                   "name": "Domperidone",
                   "dosage": "10mg",
-                  "duration": null,
-                  "frequency": "SOS for naussa"
+                  "duration": "for nausea",
+                  "frequency": "SOS"
                 }
               ],
-              "treatment": "Review in 2 weeks. Maintain headache diary. Avrigers (bright light, stress, irregular sleep).",
+              "treatment": "Maintain headache diary. Avoid triggers (bright light, stress, irregular sleep). Review in 2 weeks.",
               "doctor_name": "Dr. Sameer Khan",
               "patient_age": 38,
               "patient_name": "Ravi Menon",
@@ -991,40 +1724,9 @@
               "tests_ordered": [],
               "patient_gender": "M",
               "field_confidences": {
-                "date": null,
-                "diagnosis": {
-                  "narisaa": 0.6,
-                  "photophobiie": 1.0,
-                  "Migraine without aura": 1.0,
-                  "Migroins: Migraine without aura": 1.0,
-                  "Severe Severe throbbing headache R side.": 1.0
-                },
-                "medicines": [
-                  {
-                    "name": 1.0,
-                    "dosage": 1.0,
-                    "duration": null,
-                    "frequency": 0.9
-                  },
-                  {
-                    "name": 1.0,
-                    "dosage": 1.0,
-                    "duration": 0.9,
-                    "frequency": 1.0
-                  },
-                  {
-                    "name": 1.0,
-                    "dosage": 1.0,
-                    "duration": null,
-                    "frequency": null
-                  },
-                  {
-                    "name": 1.0,
-                    "dosage": 1.0,
-                    "duration": null,
-                    "frequency": 0.9
-                  }
-                ],
+                "date": 0.0,
+                "diagnosis": 0.9,
+                "medicines": 1.0,
                 "treatment": 0.9,
                 "doctor_name": 1.0,
                 "patient_age": 1.0,
@@ -1033,10 +1735,10 @@
                 "tests_ordered": 1.0,
                 "patient_gender": 1.0,
                 "doctor_registration": 1.0,
-                "doctor_specialization": 1.0
+                "doctor_specialization": 0.9
               },
               "doctor_registration": "MH/89012/2015",
-              "doctor_specialization": "DM Neurology"
+              "doctor_specialization": "Neurology"
             },
             "hospital_bill": {
               "date": "2024-10-30",
@@ -1052,7 +1754,7 @@
                 },
                 {
                   "amount": 1500.0,
-                  "description": "Medicines (Electroeephmalogram )"
+                  "description": "Medicines (Electroeephmalogram)"
                 },
                 {
                   "amount": 1300.0,
@@ -1065,7 +1767,7 @@
               "field_confidences": {
                 "date": 1.0,
                 "total": 1.0,
-                "line_items": 1.0,
+                "line_items": 0.95,
                 "bill_number": 1.0,
                 "patient_name": 1.0,
                 "hospital_name": 1.0
@@ -1076,9 +1778,11 @@
           },
           "summary": "Data extraction completed",
           "step_name": "DOCUMENT_EXTRACTION",
-          "step_order": 2
+          "step_order": 2,
+          "duration_ms": 17498
         },
         {
+          "node": "policy_engine",
           "status": "COMPLETED",
           "details": {
             "eligible": true,
@@ -1164,9 +1868,11 @@
           },
           "summary": "Policy evaluation completed",
           "step_name": "POLICY_ENGINE",
-          "step_order": 3
+          "step_order": 3,
+          "duration_ms": 2691
         },
         {
+          "node": "fraud_detection",
           "status": "COMPLETED",
           "details": {
             "signals": [
@@ -1179,7 +1885,7 @@
               },
               {
                 "weight": 0.9,
-                "evidence": "Providers: city clinic a, wellness center, city clinic b",
+                "evidence": "Providers: city clinic b, wellness center, city clinic a",
                 "severity": 0.7,
                 "description": "3 distinct providers on the same day",
                 "signal_type": "MULTIPLE_PROVIDERS_SAME_DAY"
@@ -1191,14 +1897,16 @@
           },
           "summary": "Fraud detection completed",
           "step_name": "FRAUD_DETECTION",
-          "step_order": 4
+          "step_order": 4,
+          "duration_ms": 0
         },
         {
+          "node": "final_decision",
           "status": "COMPLETED",
           "details": {
             "decision": "MANUAL_REVIEW",
-            "ops_summary": "MANUAL_REVIEW: claim Rs. 4,800 (calc final Rs. 4,320 after 10% copay Rs. 480, no network discount), confidence 0.85, no degraded steps. Fraud score 0.572 with signals SAME_DAY_CLAIMS_EXCEEDED and MULTIPLE_PROVIDERS_SAME_DAY; verify same-day claim history and providers before finalizing.",
-            "user_message": "Your claim of Rs. 4,800 needs a further review by our team before a final decision can be made. We noticed a few details, such as multiple claims from different providers on the same day, that we need to verify, and we'll contact you if we need any additional documents.",
+            "ops_summary": "MANUAL_REVIEW: claim Rs. 4,800 (calculated payable Rs. 4,320 after 10% copay, no network discount), confidence 0.85, no degraded steps. Fraud score 0.572 with signals SAME_DAY_CLAIMS_EXCEEDED and MULTIPLE_PROVIDERS_SAME_DAY; verify same-day claims and providers before finalizing.",
+            "user_message": "Your claim of Rs. 4,800 needs a quick additional review by our team before a final decision can be made. We noticed multiple claims from different providers on the same day, so we're verifying the details, and we'll reach out if we need any more documents from you.",
             "approved_amount": null,
             "recommendations": [
               "Fraud score elevated (0.57)"
@@ -1227,14 +1935,15 @@
           },
           "summary": "Final decision rendered",
           "step_name": "FINAL_DECISION",
-          "step_order": 5
+          "step_order": 5,
+          "duration_ms": 2909
         }
       ],
       "degraded": false,
       "final_decision": {
         "decision": "MANUAL_REVIEW",
-        "ops_summary": "MANUAL_REVIEW: claim Rs. 4,800 (calc final Rs. 4,320 after 10% copay Rs. 480, no network discount), confidence 0.85, no degraded steps. Fraud score 0.572 with signals SAME_DAY_CLAIMS_EXCEEDED and MULTIPLE_PROVIDERS_SAME_DAY; verify same-day claim history and providers before finalizing.",
-        "user_message": "Your claim of Rs. 4,800 needs a further review by our team before a final decision can be made. We noticed a few details, such as multiple claims from different providers on the same day, that we need to verify, and we'll contact you if we need any additional documents.",
+        "ops_summary": "MANUAL_REVIEW: claim Rs. 4,800 (calculated payable Rs. 4,320 after 10% copay, no network discount), confidence 0.85, no degraded steps. Fraud score 0.572 with signals SAME_DAY_CLAIMS_EXCEEDED and MULTIPLE_PROVIDERS_SAME_DAY; verify same-day claims and providers before finalizing.",
+        "user_message": "Your claim of Rs. 4,800 needs a quick additional review by our team before a final decision can be made. We noticed multiple claims from different providers on the same day, so we're verifying the details, and we'll reach out if we need any more documents from you.",
         "approved_amount": null,
         "recommendations": [
           "Fraud score elevated (0.57)"
@@ -1261,13 +1970,13 @@
           }
         ]
       },
-      "pipeline_version": "1.0.0",
+      "pipeline_version": "1.1.0",
       "degradation_notes": []
     }
   },
   "TC010": {
-    "recorded_at": "2026-11-28T14:25:54.109711Z",
-    "duration_ms": 50227,
+    "recorded_at": "2026-11-28T15:56:05.654559Z",
+    "duration_ms": 44729,
     "status": "COMPLETED",
     "decision": "APPROVED",
     "approved_amount": 3240.0,
@@ -1276,8 +1985,150 @@
     "rejection_reasons": [],
     "error_message": null,
     "trace": {
+      "path": [
+        "doc_verify",
+        "doc_extract",
+        "policy_engine",
+        "fraud_detection",
+        "final_decision",
+        "persist_result"
+      ],
+      "graph": {
+        "edges": [
+          {
+            "to": "doc_verify",
+            "from": "__start__",
+            "conditional": false
+          },
+          {
+            "to": "policy_engine",
+            "from": "doc_extract",
+            "conditional": false
+          },
+          {
+            "to": "doc_extract",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_early_stop",
+            "from": "doc_verify",
+            "conditional": true
+          },
+          {
+            "to": "persist_result",
+            "from": "final_decision",
+            "conditional": false
+          },
+          {
+            "to": "final_decision",
+            "from": "fraud_detection",
+            "conditional": false
+          },
+          {
+            "to": "fraud_detection",
+            "from": "policy_engine",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_early_stop",
+            "conditional": false
+          },
+          {
+            "to": "__end__",
+            "from": "persist_result",
+            "conditional": false
+          }
+        ],
+        "nodes": [
+          {
+            "id": "doc_verify",
+            "step": "DOCUMENT_VERIFICATION",
+            "reads": [
+              "documents",
+              "category",
+              "member",
+              "policy"
+            ],
+            "writes": [
+              "doc_verification"
+            ],
+            "critical": true
+          },
+          {
+            "id": "doc_extract",
+            "step": "DOCUMENT_EXTRACTION",
+            "reads": [
+              "documents",
+              "doc_verification"
+            ],
+            "writes": [
+              "extracted_data"
+            ],
+            "critical": false
+          },
+          {
+            "id": "policy_engine",
+            "step": "POLICY_ENGINE",
+            "reads": [
+              "extracted_data",
+              "member",
+              "policy",
+              "claimed_amount",
+              "treatment_date",
+              "ytd_approved_total"
+            ],
+            "writes": [
+              "policy_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "fraud_detection",
+            "step": "FRAUD_DETECTION",
+            "reads": [
+              "claim_history",
+              "extracted_data",
+              "doc_verification",
+              "claimed_amount",
+              "treatment_date"
+            ],
+            "writes": [
+              "fraud_evaluation"
+            ],
+            "critical": false
+          },
+          {
+            "id": "final_decision",
+            "step": "FINAL_DECISION",
+            "reads": [
+              "policy_evaluation",
+              "fraud_evaluation",
+              "extracted_data",
+              "doc_verification",
+              "degraded_steps"
+            ],
+            "writes": [
+              "final_decision"
+            ],
+            "critical": false
+          },
+          {
+            "id": "persist_result",
+            "step": null,
+            "critical": false
+          },
+          {
+            "id": "persist_early_stop",
+            "step": null,
+            "critical": false
+          }
+        ]
+      },
       "steps": [
         {
+          "node": "doc_verify",
           "status": "COMPLETED",
           "details": {
             "verified": true,
@@ -1295,8 +2146,10 @@
                 "s3_key": "test-cases/TC010/prescription_tc010.jpg",
                 "is_readable": true,
                 "detected_type": "PRESCRIPTION",
-                "quality_score": 1.0,
-                "quality_issues": [],
+                "quality_score": 0.9,
+                "quality_issues": [
+                  "STAMP_OVER_TEXT"
+                ],
                 "patient_name_found": "DEEPAK SHAH",
                 "classification_confidence": 1.0
               }
@@ -1310,9 +2163,11 @@
           },
           "summary": "Document verification completed",
           "step_name": "DOCUMENT_VERIFICATION",
-          "step_order": 1
+          "step_order": 1,
+          "duration_ms": 9907
         },
         {
+          "node": "doc_extract",
           "status": "COMPLETED",
           "details": {
             "lab_report": null,
@@ -1323,16 +2178,16 @@
               ],
               "medicines": [
                 {
-                  "name": "Cap Amoxicillin 500mg",
-                  "dosage": null,
+                  "name": "Cap Amoxicillin",
+                  "dosage": "500mg",
                   "duration": "7 days",
                   "frequency": "1-1-1"
                 },
                 {
-                  "name": "Salbutamol Inhaler 100mcg/puff",
-                  "dosage": "2 puffs",
+                  "name": "Salbutamol Inhaler",
+                  "dosage": "100mcg/puff",
                   "duration": "7 days",
-                  "frequency": "TDS"
+                  "frequency": "2 puffs TDS"
                 },
                 {
                   "name": "Syp Ambrodil-S",
@@ -1341,13 +2196,13 @@
                   "frequency": "TDS"
                 },
                 {
-                  "name": "Tab Montelukast 10mg",
-                  "dosage": null,
+                  "name": "Tab Montelukast",
+                  "dosage": "10mg",
                   "duration": "14 days",
                   "frequency": "0-0-1"
                 }
               ],
-              "treatment": "Steam inhalation TDS",
+              "treatment": "Steam inhalation TDS.",
               "doctor_name": "Dr. S. Iyer",
               "patient_age": 44,
               "patient_name": "DEEPAK SHAH",
@@ -1365,24 +2220,8 @@
                 "hospital_name": 1.0,
                 "tests_ordered": 1.0,
                 "patient_gender": 1.0,
-                "medicines.0.name": 1.0,
-                "medicines.1.name": 1.0,
-                "medicines.2.name": 1.0,
-                "medicines.3.name": 1.0,
-                "medicines.0.dosage": 1.0,
-                "medicines.1.dosage": 1.0,
-                "medicines.2.dosage": 1.0,
-                "medicines.3.dosage": 1.0,
                 "doctor_registration": 1.0,
-                "medicines.0.duration": 1.0,
-                "medicines.1.duration": 1.0,
-                "medicines.2.duration": 1.0,
-                "medicines.3.duration": 1.0,
-                "doctor_specialization": 1.0,
-                "medicines.0.frequency": 1.0,
-                "medicines.1.frequency": 1.0,
-                "medicines.2.frequency": 1.0,
-                "medicines.3.frequency": 1.0
+                "doctor_specialization": 1.0
               },
               "doctor_registration": "TN/56789/2013",
               "doctor_specialization": "Pulmonology"
@@ -1425,9 +2264,11 @@
           },
           "summary": "Data extraction completed",
           "step_name": "DOCUMENT_EXTRACTION",
-          "step_order": 2
+          "step_order": 2,
+          "duration_ms": 23712
         },
         {
+          "node": "policy_engine",
           "status": "COMPLETED",
           "details": {
             "eligible": true,
@@ -1513,9 +2354,11 @@
           },
           "summary": "Policy evaluation completed",
           "step_name": "POLICY_ENGINE",
-          "step_order": 3
+          "step_order": 3,
+          "duration_ms": 2768
         },
         {
+          "node": "fraud_detection",
           "status": "COMPLETED",
           "details": {
             "signals": [],
@@ -1525,14 +2368,16 @@
           },
           "summary": "Fraud detection completed",
           "step_name": "FRAUD_DETECTION",
-          "step_order": 4
+          "step_order": 4,
+          "duration_ms": 0
         },
         {
+          "node": "final_decision",
           "status": "COMPLETED",
           "details": {
             "decision": "APPROVED",
-            "ops_summary": "APPROVED Rs. 3240.0 of Rs. 4500.0 claimed (eligible Rs. 4500.0): 20% network discount (-Rs. 900.0), then 10% copay (-Rs. 360.0). Confidence 0.95, fraud score 0.0 with no signals, no degraded steps, and no flags.",
-            "user_message": "Good news! Your claim of Rs. 4500.0 has been approved for Rs. 3240.0 after a 20% network discount (Rs. 900.0) and a 10% co-pay (Rs. 360.0) were applied.",
+            "ops_summary": "APPROVED Rs. 3240.0 from Rs. 4500.0 (eligible Rs. 4500.0): 20% network discount (-Rs. 900.0), then 10% copay (-Rs. 360.0). Confidence 0.95, fraud score 0.0 with no signals, no degraded steps.",
+            "user_message": "Good news! Your claim of Rs. 4500.0 has been approved for Rs. 3240.0 after a 20% network discount (Rs. 900.0) and a 10% co-pay (Rs. 360.0).",
             "approved_amount": 3240.0,
             "recommendations": [],
             "confidence_score": 0.95,
@@ -1554,14 +2399,15 @@
           },
           "summary": "Final decision rendered",
           "step_name": "FINAL_DECISION",
-          "step_order": 5
+          "step_order": 5,
+          "duration_ms": 3575
         }
       ],
       "degraded": false,
       "final_decision": {
         "decision": "APPROVED",
-        "ops_summary": "APPROVED Rs. 3240.0 of Rs. 4500.0 claimed (eligible Rs. 4500.0): 20% network discount (-Rs. 900.0), then 10% copay (-Rs. 360.0). Confidence 0.95, fraud score 0.0 with no signals, no degraded steps, and no flags.",
-        "user_message": "Good news! Your claim of Rs. 4500.0 has been approved for Rs. 3240.0 after a 20% network discount (Rs. 900.0) and a 10% co-pay (Rs. 360.0) were applied.",
+        "ops_summary": "APPROVED Rs. 3240.0 from Rs. 4500.0 (eligible Rs. 4500.0): 20% network discount (-Rs. 900.0), then 10% copay (-Rs. 360.0). Confidence 0.95, fraud score 0.0 with no signals, no degraded steps.",
+        "user_message": "Good news! Your claim of Rs. 4500.0 has been approved for Rs. 3240.0 after a 20% network discount (Rs. 900.0) and a 10% co-pay (Rs. 360.0).",
         "approved_amount": 3240.0,
         "recommendations": [],
         "confidence_score": 0.95,
@@ -1581,7 +2427,7 @@
         },
         "confidence_deductions": []
       },
-      "pipeline_version": "1.0.0",
+      "pipeline_version": "1.1.0",
       "degradation_notes": []
     }
   }
