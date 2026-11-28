@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "description": "Test cases for the claims processing system. Each case describes what is submitted and what the system must produce. How the system gets there is your design decision.",
+  "description": "Test cases for the claims processing system. Each case describes what is submitted and what the system must produce.",
   "test_cases": [
     {
       "case_id": "TC001",
@@ -452,9 +452,8 @@
     }
   ],
   "notes": [
-    "TC001–TC003 test early document problem detection. The quality of the user-facing message is part of the evaluation: not just whether the system stops.",
+    "TC001–TC003 test early document problem detection. The wording of the message to the member matters here, not only that the system stops.",
     "TC010 tests financial calculation order: network discount must be applied before co-pay.",
-    "TC011 tests resilience. A system that crashes on component failure does not pass this case.",
-    "For your eval report, show the full decision output for each case, not just pass/fail."
+    "TC011 tests resilience. A crash on component failure fails this case."
   ]
 }
