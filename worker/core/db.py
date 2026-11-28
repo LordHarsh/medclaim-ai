@@ -13,9 +13,7 @@ from models.orm import PolicyConfig as PolicyConfigORM
 from models.policy import PolicyConfig
 
 
-# ---------------------------------------------------------------------------
 # Engine + session factory (module-level; reused across warm Lambda invocations)
-# ---------------------------------------------------------------------------
 
 def _with_driver(url: str) -> str:
     """
@@ -49,9 +47,7 @@ def _set_rls_bypass(dbapi_connection, connection_record):
 Session = sessionmaker(bind=engine, expire_on_commit=False)
 
 
-# ---------------------------------------------------------------------------
 # Read functions
-# ---------------------------------------------------------------------------
 
 def fetch_claim(claim_id: str) -> Optional[Claim]:
     """Fetch claim record by ID."""
@@ -129,9 +125,7 @@ def fetch_ytd_approved_total(member_id: str, policy_start_date: str) -> float:
         return float(result)
 
 
-# ---------------------------------------------------------------------------
 # Write functions
-# ---------------------------------------------------------------------------
 
 def update_claim_status(claim_id: str, status: str, current_step: str = None) -> None:
     """Update claim processing status."""

@@ -19,12 +19,10 @@ class PreAuthorizationEvaluator(ClauseEvaluator):
 
             has_high_value_test = False
             for test in high_value_tests:
-                # Check in tests_ordered
                 for ordered in tests_ordered:
                     if test.lower() in ordered.lower():
                         has_high_value_test = True
                         break
-                # Check in bill line items
                 for item in bill_items:
                     desc = item.get("description", "") if isinstance(item, dict) else ""
                     if test.lower() in desc.lower():

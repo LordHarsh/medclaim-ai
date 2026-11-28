@@ -216,7 +216,6 @@ def _build_trace(state: ClaimState) -> dict:
         "steps": [],
     }
 
-    # Add verification step
     if state.get("doc_verification"):
         trace["steps"].append(
             {
@@ -228,7 +227,6 @@ def _build_trace(state: ClaimState) -> dict:
             }
         )
 
-    # Add extraction step
     if state.get("extracted_data"):
         trace["steps"].append(
             {
@@ -240,7 +238,6 @@ def _build_trace(state: ClaimState) -> dict:
             }
         )
 
-    # Add policy step
     if state.get("policy_evaluation"):
         trace["steps"].append(
             {
@@ -252,7 +249,6 @@ def _build_trace(state: ClaimState) -> dict:
             }
         )
 
-    # Add fraud step
     if state.get("fraud_evaluation"):
         trace["steps"].append(
             {
@@ -277,7 +273,6 @@ def _build_trace(state: ClaimState) -> dict:
             }
         )
 
-    # Add final decision
     if state.get("final_decision"):
         trace["steps"].append(
             {
@@ -293,7 +288,7 @@ def _build_trace(state: ClaimState) -> dict:
     return trace
 
 
-# --- Conditional Edge ---
+# Conditional Edge
 
 
 def should_stop_early_check(state: ClaimState) -> str:
@@ -303,7 +298,7 @@ def should_stop_early_check(state: ClaimState) -> str:
     return "doc_extract"
 
 
-# --- Build Graph ---
+# Build Graph
 
 
 def build_pipeline() -> StateGraph:

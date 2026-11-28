@@ -25,7 +25,7 @@ from agents.evaluators.base import EvaluationContext
 from agents.evaluators.registry import EVALUATOR_REGISTRY
 
 
-# --- Default rule list (backward compatibility when config has no evaluation_rules) ---
+# Default rule list (backward compatibility when config has no evaluation_rules)
 
 _DEFAULT_RULES = [
     EvaluationRule(id="member_eligibility", type="deterministic", blocking=True, order=1),
@@ -41,7 +41,7 @@ _DEFAULT_RULES = [
 ]
 
 
-# --- Shared utility functions (kept here so test patches on this module still work) ---
+# Shared utility functions (kept here so test patches on this module still work)
 
 
 def _parse_date(date_str: str) -> date:
@@ -173,7 +173,7 @@ def _check_procedure_coverage(
     return decisions, eligible_amount
 
 
-# --- Orchestrator ---
+# Orchestrator
 
 
 def run_policy_engine(state: ClaimState) -> dict:
@@ -194,10 +194,8 @@ def run_policy_engine(state: ClaimState) -> dict:
 
     treatment_date = _parse_date(treatment_date_str)
 
-    # Get category config
     cat_config = policy.get_category(category)
 
-    # Build evaluation context
     ctx = EvaluationContext(
         policy=policy,
         member=member,
@@ -248,7 +246,6 @@ def run_policy_engine(state: ClaimState) -> dict:
     final_amount = getattr(ctx, "_final_amount", 0.0)
     eligible_amount = ctx.eligible_amount
 
-    # Determine decision
     if eligible_amount < claimed_amount:
         decision_suggestion = "PARTIAL"
     else:

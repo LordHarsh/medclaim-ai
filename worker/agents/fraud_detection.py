@@ -269,11 +269,9 @@ def run_fraud_detection(state: ClaimState) -> dict:
     if signal:
         signals.append(signal)
 
-    # Calculate fraud score
     raw_score = sum(s.severity * s.weight for s in signals)
     fraud_score = min(1.0, raw_score / 2.5)
 
-    # Determine risk level
     if fraud_score >= 0.80:
         risk_level = "CRITICAL"
     elif fraud_score >= 0.50:

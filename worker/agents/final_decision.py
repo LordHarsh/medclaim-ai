@@ -170,26 +170,21 @@ def run_final_decision(state: ClaimState) -> dict:
         fraud_score = fraud_evaluation.get("fraud_score", 0.0)
         fraud_signals = fraud_evaluation.get("signals", [])
 
-    # Get policy data
     policy_eligible = policy_evaluation.get("eligible", True)
     policy_decision = policy_evaluation.get("decision_suggestion", "APPROVED")
     policy_amount = policy_evaluation.get("approved_amount")
     policy_reasons = policy_evaluation.get("rejection_reasons", [])
 
-    # Get document quality scores
     doc_quality_scores = [
         d.get("quality_score", 0.85) for d in doc_verification.get("documents", [])
     ]
 
-    # Get extraction confidence
     extraction_confidence = extracted_data.get("extraction_confidence", 0.9) if extracted_data else 0.9
 
-    # Calculate confidence with itemized deductions for explainability
     confidence, confidence_deductions = _calculate_confidence(
         state, extraction_confidence, doc_quality_scores, fraud_score
     )
 
-    # Determine decision (priority order)
     if fraud_requires_review:
         decision = "MANUAL_REVIEW"
         approved_amount = None
@@ -216,14 +211,12 @@ def run_final_decision(state: ClaimState) -> dict:
     if confidence < 0.60 and decision in ("APPROVED", "PARTIAL"):
         decision = "MANUAL_REVIEW"
 
-    # Generate messages
     user_message, ops_summary = _generate_messages(
         decision, approved_amount, rejection_reasons,
         policy_evaluation, fraud_evaluation,
         degraded_steps, confidence,
     )
 
-    # Build recommendations
     recommendations = []
     if degraded_steps:
         recommendations.append("Manual review recommended due to incomplete processing")
@@ -232,7 +225,6 @@ def run_final_decision(state: ClaimState) -> dict:
     if confidence < 0.80:
         recommendations.append(f"Low confidence ({confidence:.2f}), consider manual verification")
 
-    # Build calculation breakdown for output
     calc_breakdown = policy_evaluation.get("calculation_breakdown")
 
     # Get line_item_decisions from policy evaluation (for PARTIAL decisions)

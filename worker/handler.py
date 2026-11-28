@@ -70,7 +70,6 @@ def process_claim(claim_id: str):
     """
     logfire.info("claim.process.start", claim_id=claim_id)
 
-    # Fetch claim from database
     claim = fetch_claim(claim_id)
     if not claim:
         logfire.error("claim.not_found", claim_id=claim_id, _exc_info=True)
@@ -78,7 +77,6 @@ def process_claim(claim_id: str):
 
     update_claim_status(claim_id, "PROCESSING", "DOCUMENT_VERIFICATION")
 
-    # Fetch related data
     member = fetch_member(claim.member_id)
     if not member:
         logfire.error("member.not_found", claim_id=claim_id, member_id=claim.member_id, _exc_info=True)
@@ -91,10 +89,8 @@ def process_claim(claim_id: str):
         update_claim_status(claim_id, "FAILED")
         return
 
-    # Fetch documents
     documents = fetch_claim_documents(claim_id)
 
-    # Download document images from S3
     s3_client = boto3.client("s3", region_name=AWS_REGION)
     for doc in documents:
         try:
@@ -104,10 +100,8 @@ def process_claim(claim_id: str):
             logfire.warning("s3.document_fetch_failed", claim_id=claim_id, s3_key=doc.s3_key, error=str(e))
             doc.image_bytes = None
 
-    # Fetch claim history for fraud detection
     claim_history = fetch_claim_history(claim.member_id)
 
-    # Calculate YTD approved total
     policy_start = policy.policy_holder.policy_start_date
     ytd_approved = fetch_ytd_approved_total(claim.member_id, policy_start)
 
@@ -119,7 +113,6 @@ def process_claim(claim_id: str):
         claim_history = isolate_eval_history(claim_id, claim.claim_metadata or {}, claim_history)
         ytd_approved = 0.0
 
-    # Build initial state
     initial_state: ClaimState = {
         "claim_id": claim_id,
         "member": member,
@@ -198,12 +191,10 @@ def lambda_handler(event, context):
 
             logfire.info("lambda.record.start", claim_id=claim_id, sqs_message_id=sqs_message_id)
 
-            # Idempotency check
             if sqs_message_id and check_idempotency(claim_id, sqs_message_id):
                 logfire.info("lambda.record.skipped_idempotent", claim_id=claim_id, sqs_message_id=sqs_message_id)
                 continue
 
-            # Process the claim
             process_claim(claim_id)
 
         except KeyError as e:
