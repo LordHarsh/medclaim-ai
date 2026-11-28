@@ -19,6 +19,28 @@ _STEP_DB_NAMES: dict[str, str] = {
     "final_decision": "FINAL_DECISION",
 }
 
+# A failure here stops the run. Every other agent degrades instead.
+_CRITICAL_NODES = {"doc_verify"}
+
+# What each agent takes from the state and what it adds to it. Stored with the trace,
+# so a screen can draw a run without knowing this file.
+_NODE_IO: dict[str, dict] = {
+    "doc_verify": {"reads": ["documents", "category", "member", "policy"], "writes": ["doc_verification"]},
+    "doc_extract": {"reads": ["documents", "doc_verification"], "writes": ["extracted_data"]},
+    "policy_engine": {
+        "reads": ["extracted_data", "member", "policy", "claimed_amount", "treatment_date", "ytd_approved_total"],
+        "writes": ["policy_evaluation"],
+    },
+    "fraud_detection": {
+        "reads": ["claim_history", "extracted_data", "doc_verification", "claimed_amount", "treatment_date"],
+        "writes": ["fraud_evaluation"],
+    },
+    "final_decision": {
+        "reads": ["policy_evaluation", "fraud_evaluation", "extracted_data", "doc_verification", "degraded_steps"],
+        "writes": ["final_decision"],
+    },
+}
+
 _DEGRADATION_DEFAULTS: dict[str, dict] = {
     "doc_extract": {
         "extracted_data": {
@@ -98,19 +120,21 @@ class PipelineNode:
         start_time = time.time()
         try:
             result = self.func(state)
+            duration_ms = int((time.time() - start_time) * 1000)
             logfire.info(
                 "pipeline.step.completed",
                 claim_id=claim_id,
                 step_name=self.step_name,
-                duration_ms=int((time.time() - start_time) * 1000),
+                duration_ms=duration_ms,
             )
-            return result
+            return {**result, "step_runs": self._with_run(state, duration_ms, "completed")}
         except Exception as e:
+            duration_ms = int((time.time() - start_time) * 1000)
             logfire.error(
                 "pipeline.step.failed",
                 claim_id=claim_id,
                 step_name=self.step_name,
-                duration_ms=int((time.time() - start_time) * 1000),
+                duration_ms=duration_ms,
                 error=str(e),
                 _exc_info=True,
             )
@@ -123,7 +147,14 @@ class PipelineNode:
             default = dict(_DEGRADATION_DEFAULTS.get(self.step_name, {}))
             default["degraded_steps"] = degraded
             default["confidence_score"] = state.get("confidence_score", 0.95) - 0.15
+            default["step_runs"] = self._with_run(state, duration_ms, "degraded", f"{type(e).__name__}: {str(e)[:200]}")
             return default
+
+    def _with_run(self, state: ClaimState, duration_ms: int, outcome: str, error: str | None = None) -> list:
+        run = {"node": self.step_name, "duration_ms": duration_ms, "outcome": outcome}
+        if error:
+            run["error"] = error
+        return [*(state.get("step_runs") or []), run]
 
 
 def persist_result_node(state: ClaimState) -> dict:
@@ -143,7 +174,7 @@ def persist_result_node(state: ClaimState) -> dict:
                 error=str(e),
             )
 
-    trace_json = _build_trace(state)
+    trace_json = _build_trace(state, "persist_result")
 
     try:
         persist_final_result(
@@ -184,7 +215,7 @@ def persist_early_stop_node(state: ClaimState) -> dict:
                 error=str(e),
             )
 
-    trace_json = _build_trace(state)
+    trace_json = _build_trace(state, "persist_early_stop")
 
     try:
         persist_early_stop(
@@ -204,86 +235,67 @@ def persist_early_stop_node(state: ClaimState) -> dict:
     return {"current_step": "PERSIST_EARLY_STOP"}
 
 
-def _build_trace(state: ClaimState) -> dict:
+# node, the claim's step name for it, the state key it fills, the one-line summary
+_TRACE_STEPS = [
+    ("doc_verify", "doc_verification", "Document verification completed"),
+    ("doc_extract", "extracted_data", "Data extraction completed"),
+    ("policy_engine", "policy_evaluation", "Policy evaluation completed"),
+    ("fraud_detection", "fraud_evaluation", "Fraud detection completed"),
+    ("final_decision", "final_decision", "Final decision rendered"),
+]
+
+
+def describe_graph() -> dict:
+    """The pipeline as nodes and edges, read off the compiled graph."""
+    drawn = get_pipeline().get_graph()
+    nodes = []
+    for name in drawn.nodes:
+        if name.startswith("__"):
+            continue
+        node = {"id": name, "step": _STEP_DB_NAMES.get(name), "critical": name in _CRITICAL_NODES}
+        node.update(_NODE_IO.get(name, {}))
+        nodes.append(node)
+    edges = [{"from": e.source, "to": e.target, "conditional": bool(e.conditional)} for e in drawn.edges]
+    return {"nodes": nodes, "edges": edges}
+
+
+def _build_trace(state: ClaimState, ended_at: str) -> dict:
     """Build the full trace JSON for explainability."""
+    degraded_steps = state.get("degraded_steps", [])
+    runs = {r["node"]: r for r in state.get("step_runs") or []}
     trace = {
-        "pipeline_version": "1.0.0",
-        "degraded": len(state.get("degraded_steps", [])) > 0,
-        "degradation_notes": [
-            f"{step} was skipped due to component failure"
-            for step in state.get("degraded_steps", [])
-        ],
+        "pipeline_version": "1.1.0",
+        "degraded": len(degraded_steps) > 0,
+        "degradation_notes": [f"{step} was skipped due to component failure" for step in degraded_steps],
         "steps": [],
     }
 
-    if state.get("doc_verification"):
-        trace["steps"].append(
-            {
-                "step_name": "DOCUMENT_VERIFICATION",
-                "step_order": 1,
-                "status": "COMPLETED",
-                "summary": "Document verification completed",
-                "details": state["doc_verification"],
-            }
-        )
-
-    if state.get("extracted_data"):
-        trace["steps"].append(
-            {
-                "step_name": "DOCUMENT_EXTRACTION",
-                "step_order": 2,
-                "status": "COMPLETED",
-                "summary": "Data extraction completed",
-                "details": state["extracted_data"],
-            }
-        )
-
-    if state.get("policy_evaluation"):
-        trace["steps"].append(
-            {
-                "step_name": "POLICY_ENGINE",
-                "step_order": 3,
-                "status": "COMPLETED",
-                "summary": "Policy evaluation completed",
-                "details": state["policy_evaluation"],
-            }
-        )
-
-    if state.get("fraud_evaluation"):
-        trace["steps"].append(
-            {
-                "step_name": "FRAUD_DETECTION",
-                "step_order": 4,
-                "status": (
-                    "COMPLETED"
-                    if "fraud_detection" not in state.get("degraded_steps", [])
-                    else "DEGRADED"
-                ),
-                "summary": "Fraud detection completed",
-                "details": state["fraud_evaluation"],
-            }
-        )
-    elif "fraud_detection" in state.get("degraded_steps", []):
-        trace["steps"].append(
-            {
-                "step_name": "FRAUD_DETECTION",
-                "step_order": 4,
-                "status": "DEGRADED",
-                "summary": "Fraud detection skipped due to component failure",
-            }
-        )
+    for order, (node, key, summary) in enumerate(_TRACE_STEPS, start=1):
+        if not state.get(key):
+            continue
+        step = {
+            "step_name": _STEP_DB_NAMES[node],
+            "step_order": order,
+            "node": node,
+            "status": "DEGRADED" if node in degraded_steps else "COMPLETED",
+            "summary": summary,
+            "details": state[key],
+        }
+        run = runs.get(node)
+        if run:
+            step["duration_ms"] = run["duration_ms"]
+            if run.get("error"):
+                step["error"] = run["error"]
+        trace["steps"].append(step)
 
     if state.get("final_decision"):
-        trace["steps"].append(
-            {
-                "step_name": "FINAL_DECISION",
-                "step_order": 5,
-                "status": "COMPLETED",
-                "summary": "Final decision rendered",
-                "details": state["final_decision"],
-            }
-        )
         trace["final_decision"] = state["final_decision"]
+
+    try:
+        trace["graph"] = describe_graph()
+        trace["path"] = [*runs.keys(), ended_at]
+    except Exception as e:
+        logfire.warning("pipeline.trace.graph_failed", claim_id=state.get("claim_id"), error=str(e))
 
     return trace
 
@@ -311,23 +323,23 @@ def build_pipeline() -> StateGraph:
 
     # Add nodes with error wrapping
     graph.add_node(
-        "doc_verify", PipelineNode(run_doc_verification, "doc_verify", is_critical=True)
+        "doc_verify", PipelineNode(run_doc_verification, "doc_verify", is_critical="doc_verify" in _CRITICAL_NODES)
     )
     graph.add_node(
         "doc_extract",
-        PipelineNode(run_doc_extraction, "doc_extract", is_critical=False),
+        PipelineNode(run_doc_extraction, "doc_extract", is_critical="doc_extract" in _CRITICAL_NODES),
     )
     graph.add_node(
         "policy_engine",
-        PipelineNode(run_policy_engine, "policy_engine", is_critical=False),
+        PipelineNode(run_policy_engine, "policy_engine", is_critical="policy_engine" in _CRITICAL_NODES),
     )
     graph.add_node(
         "fraud_detection",
-        PipelineNode(run_fraud_detection, "fraud_detection", is_critical=False),
+        PipelineNode(run_fraud_detection, "fraud_detection", is_critical="fraud_detection" in _CRITICAL_NODES),
     )
     graph.add_node(
         "final_decision",
-        PipelineNode(run_final_decision, "final_decision", is_critical=False),
+        PipelineNode(run_final_decision, "final_decision", is_critical="final_decision" in _CRITICAL_NODES),
     )
     graph.add_node("persist_result", persist_result_node)
     graph.add_node("persist_early_stop", persist_early_stop_node)

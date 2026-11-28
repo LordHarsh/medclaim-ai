@@ -26,6 +26,7 @@ class ClaimState(TypedDict):
     early_stop_reason: Optional[str]
     early_stop_message: Optional[str]
     degraded_steps: list
+    step_runs: list  # one entry per agent that ran: node, duration_ms, outcome, error
     confidence_score: float
     current_step: str
 

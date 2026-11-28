@@ -145,6 +145,7 @@ def process_claim(claim_id: str):
         "early_stop_reason": None,
         "early_stop_message": None,
         "degraded_steps": [],
+        "step_runs": [],
         "confidence_score": 0.95,
         "current_step": "DOCUMENT_VERIFICATION",
         # Metadata
