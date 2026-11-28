@@ -165,7 +165,7 @@ def persist_result_node(state: ClaimState) -> dict:
             error=str(e),
             _exc_info=True,
         )
-        # Non-fatal — result is already in state
+        # Non-fatal, result is already in state
 
     return {"current_step": "PERSIST_RESULT"}
 
@@ -332,7 +332,7 @@ def build_pipeline() -> StateGraph:
     graph.add_node("persist_result", persist_result_node)
     graph.add_node("persist_early_stop", persist_early_stop_node)
 
-    # Define edges — entry point is doc_verify, handler pre-loads all context
+    # Define edges, entry point is doc_verify, handler pre-loads all context
     graph.set_entry_point("doc_verify")
 
     # Conditional edge after verification

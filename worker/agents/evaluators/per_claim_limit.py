@@ -7,7 +7,7 @@ from models.schemas import RuleEvaluation
 class PerClaimLimitEvaluator(ClauseEvaluator):
     def evaluate(self, ctx: EvaluationContext) -> RuleEvaluation:
         per_claim_limit = ctx.policy.coverage.per_claim_limit
-        # Categories with procedure lists (covered_procedures/excluded_procedures) are exempt —
+        # Categories with procedure lists (covered_procedures/excluded_procedures) are exempt , 
         # their procedure coverage and sub_limit handle capping instead.
         has_procedure_coverage = bool(
             ctx.cat_config and (

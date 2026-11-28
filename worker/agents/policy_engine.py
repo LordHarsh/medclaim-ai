@@ -178,7 +178,7 @@ def _check_procedure_coverage(
 
 def run_policy_engine(state: ClaimState) -> dict:
     """
-    Dynamic policy orchestrator — evaluates clauses from config.
+    Dynamic policy orchestrator, evaluates clauses from config.
 
     Loads evaluation rules from the policy config (or defaults) and
     executes them in order, short-circuiting on blocking failures.
@@ -209,7 +209,7 @@ def run_policy_engine(state: ClaimState) -> dict:
         eval_date_override=state.get("eval_date_override"),
     )
 
-    # Get rules sorted by order — use defaults if evaluation_rules not in config
+    # Get rules sorted by order, use defaults if evaluation_rules not in config
     rules = policy.evaluation_rules if policy.evaluation_rules else _DEFAULT_RULES
     rules_sorted = sorted(rules, key=lambda r: r.order)
 
@@ -241,7 +241,7 @@ def run_policy_engine(state: ClaimState) -> dict:
                 ),
             )
 
-    # All rules passed — get calculation from context
+    # All rules passed, get calculation from context
     calculation = getattr(ctx, "_calculation", None)
     final_amount = getattr(ctx, "_final_amount", 0.0)
     eligible_amount = ctx.eligible_amount

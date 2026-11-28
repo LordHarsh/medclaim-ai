@@ -212,7 +212,7 @@ def persist_early_stop(
     message: str,
     trace_json: dict,
 ) -> None:
-    """Write early stop — NO decision made. Just tells the user what to fix.
+    """Write early stop, NO decision made. Just tells the user what to fix.
 
     Per test cases TC001-TC003: decision must be null, system must not reject,
     just stop and ask for correct documents.

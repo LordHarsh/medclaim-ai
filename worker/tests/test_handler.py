@@ -95,7 +95,7 @@ class TestLambdaHandler:
             ]
         }
 
-        # Should not raise — just logs error
+        # Should not raise, just logs error
         result = lambda_handler(event, None)
         assert result["statusCode"] == 200
 

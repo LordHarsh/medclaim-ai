@@ -9,7 +9,7 @@ from models.policy import PolicyConfig, OpdCategory
 
 
 class EvaluationContext:
-    """All data needed by evaluators — passed by the orchestrator."""
+    """All data needed by evaluators, passed by the orchestrator."""
 
     def __init__(
         self,

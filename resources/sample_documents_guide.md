@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide describes the medical document types your Document Verification and Parsing agents must handle. Use this to build test documents and to design your extraction prompts. Real-world Indian medical documents are messy — your agents need to handle all the variations described here.
+This guide describes the medical document types your Document Verification and Parsing agents must handle. Use this to build test documents and to design your extraction prompts. Real-world Indian medical documents are messy: your agents need to handle all the variations described here.
 
 ---
 
@@ -26,8 +26,8 @@ This guide describes the medical document types your Document Verification and P
 │  Diagnosis: Viral Fever                             │
 │                                                     │
 │  Rx:                                                │
-│  1. Tab Paracetamol 650mg — 1-1-1 x 5 days          │
-│  2. Tab Vitamin C 500mg — 0-0-1 x 7 days            │
+│  1. Tab Paracetamol 650mg: 1-1-1 x 5 days          │
+│  2. Tab Vitamin C 500mg: 0-0-1 x 7 days            │
 │                                                     │
 │  Investigations: CBC, Dengue NS1                    │
 │  Follow-up: After 5 days if no improvement          │
@@ -46,7 +46,7 @@ This guide describes the medical document types your Document Verification and P
 - Hospital/clinic name and address
 
 **Real-world variations your agent must handle:**
-- Handwritten prescriptions (very common in India — may be partially illegible)
+- Handwritten prescriptions (very common in India: may be partially illegible)
 - Pre-printed templates with handwritten fill-ins
 - Missing or partially visible registration numbers
 - Diagnoses written in medical shorthand (HTN = Hypertension, T2DM = Type 2 Diabetes, etc.)
@@ -100,7 +100,7 @@ This guide describes the medical document types your Document Verification and P
 - No GSTIN on small clinics
 - Line items described vaguely ("Medicines" instead of itemized drugs)
 - Multiple bills for the same treatment (pharmacy separate from consultation)
-- Handwritten bills from small clinics — no printed format
+- Handwritten bills from small clinics: no printed format
 - Amounts written in words and figures (discrepancies possible)
 - Cancellation marks or corrections on amounts
 
@@ -128,7 +128,7 @@ This guide describes the medical document types your Document Verification and P
 │  WBC Count          9,800     /μL     4,500 – 11,000│
 │  Platelet Count     185,000   /μL    150,000–450,000│
 │                                                     │
-│  Dengue NS1 Antigen  NEGATIVE           —           │
+│  Dengue NS1 Antigen  NEGATIVE          :           │
 ├─────────────────────────────────────────────────────┤
 │  Remarks: WBC count is towards upper normal limit.  │
 │  Clinical correlation advised.                      │
@@ -238,13 +238,13 @@ Your pipeline will need to be tested against all of these:
 
 For your own testing, you can generate mock documents using:
 
-**Option 1 — HTML/CSS rendered to image:**
+**Option 1: HTML/CSS rendered to image:**
 ```html
 <!-- Build a prescription template in HTML, screenshot it -->
 <!-- Use puppeteer or a browser screenshot tool -->
 ```
 
-**Option 2 — Python (ReportLab or fpdf2):**
+**Option 2: Python (ReportLab or fpdf2):**
 ```python
 from fpdf import FPDF
 pdf = FPDF()
@@ -255,7 +255,7 @@ pdf.cell(200, 10, txt="Dr. Arun Sharma", ln=True)
 pdf.output("prescription.pdf")
 ```
 
-**Option 3 — PIL/Pillow for image-based mocks:**
+**Option 3: PIL/Pillow for image-based mocks:**
 ```python
 from PIL import Image, ImageDraw, ImageFont
 img = Image.new('RGB', (800, 1000), color='white')

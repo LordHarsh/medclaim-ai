@@ -1,6 +1,6 @@
 -- MedClaim.AI Database Schema
 -- Target: Neon PostgreSQL
--- Note: neon_auth schema is managed by Neon Auth — do NOT create auth tables
+-- Note: neon_auth schema is managed by Neon Auth, do NOT create auth tables
 
 -- ============================================================
 -- MEMBERS TABLE

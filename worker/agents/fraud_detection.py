@@ -177,7 +177,7 @@ def _check_duplicate_claim(
     hospital_name: Optional[str],
     claim_history: list,
 ) -> Optional[FraudSignal]:
-    """Signal 8: Exact duplicate — same member, amount, date, provider."""
+    """Signal 8: Exact duplicate, same member, amount, date, provider."""
     for claim in claim_history:
         claim_date = _parse_date(claim.get("claim_date", claim.get("date")))
         claim_amount = float(claim.get("amount", 0))
@@ -207,7 +207,7 @@ def run_fraud_detection(state: ClaimState) -> dict:
     """
     Run fraud detection agent.
 
-    Fully deterministic — no LLM calls.
+    Fully deterministic, no LLM calls.
     Checks 8 fraud signals and computes a risk score.
     Thresholds are read from policy.fraud_thresholds config.
     """
