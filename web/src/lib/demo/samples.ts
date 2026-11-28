@@ -13,6 +13,9 @@ export interface TraceStep {
   step_name: string;
   step_order: number;
   status: string;
+  node?: string;
+  duration_ms?: number;
+  error?: string;
   summary?: string;
   details?: Record<string, unknown>;
 }
@@ -57,6 +60,8 @@ const ORDER: { id: string; title: string; tag: string; why: string }[] = [
   { id: "TC001", title: "Wrong documents", tag: "Missing bill", why: "The pipeline stops after the first agent and tells the member exactly which document is missing. No decision is made." },
   { id: "TC009", title: "Four claims in a day", tag: "Fraud signals", why: "The policy rules pass, but the fraud signals add up, so the claim goes to a person instead of being paid." },
   { id: "TC010", title: "Network hospital", tag: "Network discount", why: "Order of operations: the 20% network discount comes off before the 10% co-pay." },
+  { id: "TC002", title: "Blurry bill", tag: "Unreadable", why: "One of the two uploads cannot be read, so the run stops at the first agent and asks for a clearer photo." },
+  { id: "TC011", title: "A component fails", tag: "Degraded run", why: "The fraud check is made to fail. The run carries on without it and lowers its confidence instead of losing the claim." },
 ];
 
 const runs = recorded as unknown as Record<string, RecordedRun>;

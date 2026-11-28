@@ -28,6 +28,7 @@ import {
   type Step,
   type StepState,
 } from "./model";
+import { PipelineGraph } from "./pipeline-graph";
 import { Confidence, DocThumbs, FraudMeter, LineItems, MoneySplit, PipelineTrack, RuleGrid, STEP_ICON, StatusPill, docsFrom } from "./pieces";
 
 export type Audience = "member" | "ops";
@@ -46,9 +47,11 @@ export interface ClaimResultProps {
   actions?: React.ReactNode;
   /** Put the verdict under the track, where a replay arrives at it. */
   verdictLast?: boolean;
+  /** Draw the agents as the graph the worker ran, when the trace has one. Older traces keep the track. */
+  graph?: boolean;
 }
 
-export function ClaimResult({ claim, audience, documents = [], states, hideVerdict = false, selected, onSelect, actions, verdictLast = false }: ClaimResultProps) {
+export function ClaimResult({ claim, audience, documents = [], states, hideVerdict = false, selected, onSelect, actions, verdictLast = false, graph = false }: ClaimResultProps) {
   const steps = stepsOf(claim.trace_json);
   const own = stepStates(claim);
   const shown = states ?? own;
@@ -88,7 +91,11 @@ export function ClaimResult({ claim, audience, documents = [], states, hideVerdi
       )}
 
       <Card className="p-5">
-        <PipelineTrack states={shown} selected={stepVisible ? current : null} onSelect={steps.length > 0 ? select : undefined} />
+        {graph && trace.graph ? (
+          <PipelineGraph claim={claim} states={shown} ended={finished && !hideVerdict} selected={stepVisible ? current : null} onSelect={select} />
+        ) : (
+          <PipelineTrack states={shown} selected={stepVisible ? current : null} onSelect={steps.length > 0 ? select : undefined} />
+        )}
         {stepVisible && step && (
           <div key={step.step_name} className="mt-5 animate-rise border-t border-line pt-5">
             <StepPanel step={step} audience={audience} documents={documents} />

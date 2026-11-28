@@ -18,7 +18,7 @@ export function DemoClient({ samples }: { samples: DemoSample[] }) {
     <div className="space-y-5">
       <div>
         <h1 className="text-[22px] font-semibold tracking-[-0.02em]">Pick a claim, run it</h1>
-        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
           {samples.map((s) => {
             const on = s.id === sample.id;
             const o = outcomeOf(claimOf(s));
@@ -128,6 +128,7 @@ function Replay({ sample }: { sample: DemoSample }) {
         states={replay.states}
         hideVerdict={!replay.finished}
         verdictLast
+        graph
         selected={selected}
         onSelect={setPicked}
         actions={replay.finished ? <Expected sample={sample} /> : undefined}
