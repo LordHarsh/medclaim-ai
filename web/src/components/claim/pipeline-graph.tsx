@@ -132,10 +132,10 @@ function wire(from: NodeState, to: NodeState): WireKind {
 
 function Wire({ kind, vertical = false, className }: { kind: WireKind; vertical?: boolean; className?: string }) {
   if (kind === "closed") {
-    return <span aria-hidden="true" className={cx(className, "border-dashed border-line-strong bg-transparent", vertical ? "border-l-2" : "border-t-2")} />;
+    return <span aria-hidden="true" className={cx(className, "block border-dashed border-line-strong bg-transparent", vertical ? "border-l-2" : "border-t-2")} />;
   }
   return (
-    <span aria-hidden="true" className={cx(className, "overflow-hidden rounded-full bg-line-strong")}>
+    <span aria-hidden="true" className={cx(className, "block overflow-hidden rounded-full bg-line-strong")}>
       {kind === "taken" && <span className={cx("block h-full w-full bg-ink motion-reduce:animate-none", vertical ? "origin-top" : "origin-left animate-fill")} />}
     </span>
   );
@@ -177,8 +177,8 @@ function NodeButton({
       aria-pressed={openId === node.id}
       aria-label={`${nameOf(node)}: ${step?.status === "DEGRADED" ? "failed, run carried on" : STATE_WORD[s]}${note && shown ? `. ${note}` : ""}`}
       className={cx(
-        "group rounded-ctl text-left disabled:cursor-default",
-        row ? "flex w-full items-start gap-3" : "flex w-full flex-col items-center text-center",
+        "group rounded-ctl disabled:cursor-default",
+        row ? "flex w-full items-start gap-3 text-left" : "flex w-full flex-col items-center text-center",
         s === "skipped" && "opacity-60",
       )}
     >
