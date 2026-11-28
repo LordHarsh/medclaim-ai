@@ -137,7 +137,7 @@ def _template_messages(
             "Your claim has been flagged for manual review by our team. "
             "You will be notified once the review is complete."
         )
-        ops_msg = f"Routed to manual review. Reasons: {', '.join(rejection_reasons) if rejection_reasons else 'fraud flag'}."
+        ops_msg = f"Routed to manual review. Reasons: {', '.join(rejection_reasons) if rejection_reasons else 'fraud flag or incomplete processing'}."
 
     return user_msg, ops_msg
 
@@ -196,6 +196,11 @@ def run_final_decision(state: ClaimState) -> dict:
         rejection_reasons = policy_reasons
     elif not policy_eligible:
         decision = "REJECTED"
+        approved_amount = None
+        rejection_reasons = policy_reasons
+    elif policy_decision == "MANUAL_REVIEW" or policy_amount is None:
+        # the policy engine degraded or gave no amount: nothing to pay out, a person decides
+        decision = "MANUAL_REVIEW"
         approved_amount = None
         rejection_reasons = policy_reasons
     elif policy_decision == "PARTIAL":

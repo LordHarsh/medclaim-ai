@@ -10,7 +10,7 @@ load_dotenv()
 
 # Model IDs can be overridden from env without code changes.
 VISION_MODEL = os.getenv("VISION_MODEL", "gemini-2.5-flash")
-CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-20250514")
+CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
 GEMINI_FAST_MODEL = os.getenv("GEMINI_FAST_MODEL", "gemini-3.0-flash")
 
 # Task-to-provider mapping
