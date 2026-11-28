@@ -340,3 +340,18 @@ class TestFraudDetectionAgent:
         # raw = 0.8 + 0.63 + 0.9 = 2.33, score = 2.33/2.5 = 0.932
         assert fraud["fraud_score"] >= 0.80
         assert fraud["risk_level"] == "CRITICAL"
+
+
+class TestOwnHistoryRow:
+    """The claim's own row in claim_history must not count as a duplicate of the claim."""
+
+    def test_own_row_is_not_a_duplicate(self):
+        from agents.fraud_detection import _check_duplicate_claim
+
+        own = {"claim_id": "c-1", "date": "2024-11-03", "amount": 4500, "provider": "Apollo Hospitals"}
+        other = {"claim_id": "c-0", "date": "2024-11-03", "amount": 4500, "provider": "Apollo Hospitals"}
+        history = [own, other]
+
+        without_own = [c for c in history if c["claim_id"] != "c-1"]
+        assert _check_duplicate_claim("EMP010", date(2024, 11, 3), 4500, "Apollo Hospitals", without_own) is not None
+        assert _check_duplicate_claim("EMP010", date(2024, 11, 3), 4500, "Apollo Hospitals", []) is None

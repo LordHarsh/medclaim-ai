@@ -263,8 +263,10 @@ def run_fraud_detection(state: ClaimState) -> dict:
     if signal:
         signals.append(signal)
 
+    # the claim's own history row is written before the worker runs; it is not a duplicate of itself
+    other_claims = [c for c in claim_history if str(c.get("claim_id")) != str(state.get("claim_id"))]
     signal = _check_duplicate_claim(
-        member_id, treatment_date, claimed_amount, hospital_name, claim_history
+        member_id, treatment_date, claimed_amount, hospital_name, other_claims
     )
     if signal:
         signals.append(signal)
