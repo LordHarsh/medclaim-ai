@@ -155,21 +155,21 @@
             "verified": false,
             "documents": [
               {
-                "s3_key": "test-cases/TC001/another_prescription.jpg",
+                "s3_key": "test-cases/TC001/prescription_a.jpg",
                 "is_readable": true,
                 "detected_type": "PRESCRIPTION",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Rajesh Kumar",
+                "patient_name_found": "Nikhil Vane",
                 "classification_confidence": 1.0
               },
               {
-                "s3_key": "test-cases/TC001/dr_sharma_prescription.jpg",
+                "s3_key": "test-cases/TC001/prescription_b.jpg",
                 "is_readable": true,
                 "detected_type": "PRESCRIPTION",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Rajesh Kumar",
+                "patient_name_found": "Nikhil Vane",
                 "classification_confidence": 1.0
               }
             ],
@@ -358,7 +358,7 @@
                 "detected_type": "HOSPITAL_BILL",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Rajesh Kumar",
+                "patient_name_found": "Nikhil Vane",
                 "classification_confidence": 1.0
               },
               {
@@ -367,7 +367,7 @@
                 "detected_type": "PRESCRIPTION",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Rajesh Kumar",
+                "patient_name_found": "Nikhil Vane",
                 "classification_confidence": 1.0
               }
             ],
@@ -415,10 +415,10 @@
                 }
               ],
               "treatment": null,
-              "doctor_name": "DR. ARUN SHARMA",
+              "doctor_name": "DR. LEENA HARROW",
               "patient_age": 39,
-              "patient_name": "Rajesh Kumar",
-              "hospital_name": "City Clinic",
+              "patient_name": "Nikhil Vane",
+              "hospital_name": "Tamarfield Clinic",
               "tests_ordered": [
                 "CBC",
                 "Dae",
@@ -464,7 +464,7 @@
                 "doctor_registration": 1.0,
                 "doctor_specialization": 1.0
               },
-              "doctor_registration": "KA/456782J15",
+              "doctor_registration": "REG-0001",
               "doctor_specialization": "MD (Internal Medicine)"
             },
             "hospital_bill": {
@@ -484,9 +484,9 @@
                   "description": "Dengue NS1 Test"
                 }
               ],
-              "bill_number": "CMC/20A/08321",
-              "patient_name": "Rajesh Kumar",
-              "hospital_name": "CITY CLINIC, BENGALURU",
+              "bill_number": "TC/20A/08321",
+              "patient_name": "Nikhil Vane",
+              "hospital_name": "TAMARFIELD CLINIC",
               "field_confidences": {
                 "date": 1.0,
                 "total": 1.0,
@@ -835,7 +835,7 @@
                 "detected_type": "HOSPITAL_BILL",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Vikram Joshi",
+                "patient_name_found": "Samir Dhole",
                 "classification_confidence": 1.0
               },
               {
@@ -844,7 +844,7 @@
                 "detected_type": "PRESCRIPTION",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Vikram Joshi",
+                "patient_name_found": "Samir Dhole",
                 "classification_confidence": 1.0
               }
             ],
@@ -888,10 +888,10 @@
                 }
               ],
               "treatment": "Diet control, regular exercise, monitor fasting sugar",
-              "doctor_name": "Dr. Sunil Mehta",
+              "doctor_name": "Dr. Kabir Thorne",
               "patient_age": 42,
-              "patient_name": "Vikram Joshi",
-              "hospital_name": "Mehta Diabetes & Thy'oid Clinic",
+              "patient_name": "Samir Dhole",
+              "hospital_name": "Pellworth Diabetes Clinic",
               "tests_ordered": [
                 "FBS",
                 "PPBS"
@@ -920,7 +920,7 @@
                 "doctor_registration": 1.0,
                 "doctor_specialization": 1.0
               },
-              "doctor_registration": "GJ/56789/2014",
+              "doctor_registration": "REG-0002",
               "doctor_specialization": "Endocrinology"
             },
             "hospital_bill": {
@@ -940,9 +940,9 @@
                   "description": "Post-Prardial Blood Sugar"
                 }
               ],
-              "bill_number": "MDTC/24/03456",
-              "patient_name": "Vikram Joshi",
-              "hospital_name": "MEHTA DIABETES & THYROID CLINIC",
+              "bill_number": "PDC/24/03456",
+              "patient_name": "Samir Dhole",
+              "hospital_name": "PELLWORTH DIABETES CLINIC",
               "field_confidences": {
                 "date": 1.0,
                 "total": 1.0,
@@ -1231,12 +1231,12 @@
             "verified": true,
             "documents": [
               {
-                "s3_key": "test-cases/TC006/dental_bill_tc006.jpg",
+                "s3_key": "test-cases/TC006/dental_bill.jpg",
                 "is_readable": true,
                 "detected_type": "HOSPITAL_BILL",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Priya Singh",
+                "patient_name_found": "Tara Lindqvist",
                 "classification_confidence": 1.0
               }
             ],
@@ -1272,8 +1272,8 @@
                 }
               ],
               "bill_number": null,
-              "patient_name": "Priya Singh",
-              "hospital_name": "SMILE DENTAL CLINIC",
+              "patient_name": "Tara Lindqvist",
+              "hospital_name": "QUILLBROOK DENTAL CLINIC",
               "field_confidences": {
                 "date": 1.0,
                 "total": 1.0,
@@ -1659,7 +1659,7 @@
                 "detected_type": "HOSPITAL_BILL",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Ravi Menon",
+                "patient_name_found": "Kiran Ashby",
                 "classification_confidence": 1.0
               },
               {
@@ -1668,7 +1668,7 @@
                 "detected_type": "PRESCRIPTION",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Ravi Menon",
+                "patient_name_found": "Kiran Ashby",
                 "classification_confidence": 1.0
               }
             ],
@@ -1717,10 +1717,10 @@
                 }
               ],
               "treatment": "Maintain headache diary. Avoid triggers (bright light, stress, irregular sleep). Review in 2 weeks.",
-              "doctor_name": "Dr. Sameer Khan",
+              "doctor_name": "Dr. Mira Oakes",
               "patient_age": 38,
-              "patient_name": "Ravi Menon",
-              "hospital_name": "NeuroLife Clinic",
+              "patient_name": "Kiran Ashby",
+              "hospital_name": "Nerivale Clinic",
               "tests_ordered": [],
               "patient_gender": "M",
               "field_confidences": {
@@ -1737,7 +1737,7 @@
                 "doctor_registration": 1.0,
                 "doctor_specialization": 0.9
               },
-              "doctor_registration": "MH/89012/2015",
+              "doctor_registration": "REG-0003",
               "doctor_specialization": "Neurology"
             },
             "hospital_bill": {
@@ -1761,9 +1761,9 @@
                   "description": "Medicines (Sumatan, Propranolol, Domperidone)"
                 }
               ],
-              "bill_number": "NLC/202/0934",
-              "patient_name": "Ravi Menon",
-              "hospital_name": "NEUROLIFE CLINIC",
+              "bill_number": "NC/202/0934",
+              "patient_name": "Kiran Ashby",
+              "hospital_name": "NERIVALE CLINIC",
               "field_confidences": {
                 "date": 1.0,
                 "total": 1.0,
@@ -1885,7 +1885,7 @@
               },
               {
                 "weight": 0.9,
-                "evidence": "Providers: city clinic b, wellness center, city clinic a",
+                "evidence": "Providers: tamarfield clinic b, pellworth centre, tamarfield clinic a",
                 "severity": 0.7,
                 "description": "3 distinct providers on the same day",
                 "signal_type": "MULTIPLE_PROVIDERS_SAME_DAY"
@@ -2139,7 +2139,7 @@
                 "detected_type": "HOSPITAL_BILL",
                 "quality_score": 1.0,
                 "quality_issues": [],
-                "patient_name_found": "Deepak SHAH",
+                "patient_name_found": "Rohan MARLOWE",
                 "classification_confidence": 1.0
               },
               {
@@ -2150,7 +2150,7 @@
                 "quality_issues": [
                   "STAMP_OVER_TEXT"
                 ],
-                "patient_name_found": "DEEPAK SHAH",
+                "patient_name_found": "ROHAN MARLOWE",
                 "classification_confidence": 1.0
               }
             ],
@@ -2190,7 +2190,7 @@
                   "frequency": "2 puffs TDS"
                 },
                 {
-                  "name": "Syp Ambrodil-S",
+                  "name": "Cough syrup",
                   "dosage": "10ml",
                   "duration": "5 days",
                   "frequency": "TDS"
@@ -2203,10 +2203,10 @@
                 }
               ],
               "treatment": "Steam inhalation TDS.",
-              "doctor_name": "Dr. S. Iyer",
+              "doctor_name": "Dr. P. Winslet",
               "patient_age": 44,
-              "patient_name": "DEEPAK SHAH",
-              "hospital_name": "APOLLO HOSPITALS",
+              "patient_name": "ROHAN MARLOWE",
+              "hospital_name": "ORRINVALE HOSPITAL",
               "tests_ordered": [],
               "patient_gender": "Male",
               "field_confidences": {
@@ -2223,7 +2223,7 @@
                 "doctor_registration": 1.0,
                 "doctor_specialization": 1.0
               },
-              "doctor_registration": "TN/56789/2013",
+              "doctor_registration": "REG-0004",
               "doctor_specialization": "Pulmonology"
             },
             "hospital_bill": {
@@ -2244,12 +2244,12 @@
                 },
                 {
                   "amount": 3000.0,
-                  "description": "Ambrodil-S, Montelukast 10ms)"
+                  "description": "Cough syrup, Montelukast 10ms)"
                 }
               ],
-              "bill_number": "APL/CHN/OP/78456",
-              "patient_name": "Deepak SHAH",
-              "hospital_name": "APOLLO HOSPITALS ENTERISE LTD",
+              "bill_number": "OH/OP/78456",
+              "patient_name": "Rohan MARLOWE",
+              "hospital_name": "ORRINVALE HOSPITAL",
               "field_confidences": {
                 "date": 1.0,
                 "total": 1.0,
