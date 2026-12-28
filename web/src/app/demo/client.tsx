@@ -18,6 +18,7 @@ export function DemoClient({ samples }: { samples: DemoSample[] }) {
     <div className="space-y-5">
       <div>
         <h1 className="text-[22px] font-semibold tracking-[-0.02em]">Pick a claim, run it</h1>
+        <p className="mt-1 text-[14px] text-ink-3">Replays of recorded runs. Names are made up and the documents are redrawn.</p>
         <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {samples.map((s) => {
             const on = s.id === sample.id;

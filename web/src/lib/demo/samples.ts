@@ -1,12 +1,14 @@
 /**
  * Sample claims for the public /demo page.
  *
- * Each sample is one of the evaluation test cases (see app/admin/eval/test-data.ts), paired with the trace the
- * real pipeline wrote for it. The traces in recorded-runs.json were read back from the claims table after a full
- * run of the test suite on the deployed system; nothing in them is hand-written. The page replays them.
+ * Each sample is one of the evaluation test cases (see ./cases.ts), paired with the trace the real pipeline wrote
+ * for it. The traces in recorded-runs.json were read back from the claims table after a full run of the test suite
+ * on the deployed system. Since then the names of people, doctors and clinics, their registration and bill numbers,
+ * one medicine brand and three file names were replaced with made-up ones. Decisions, amounts, dates, scores and
+ * messages are as recorded. The page replays them.
  */
 import recorded from "./recorded-runs.json";
-import { TEST_CASES, type TestCase } from "@/app/admin/eval/test-data";
+import { DEMO_CASES, type DemoCase } from "./cases";
 import type { ClaimLike } from "@/components/claim/model";
 
 export interface TraceStep {
@@ -44,9 +46,9 @@ export interface DemoSample {
   tag: string;
   /** One line on why this case is worth opening. Used as a tooltip. */
   why: string;
-  testCase: TestCase;
+  testCase: DemoCase;
   run: RecordedRun;
-  /** Document images, served from /public/demo-docs. Synthetic, made by scripts/generate-test-documents.js. */
+  /** Document images, served from /public/demo-docs. Simplified redrawings of the originals, with made-up names. */
   documents: { name: string; url: string }[];
 }
 
@@ -62,7 +64,7 @@ const ORDER: { id: string; title: string; tag: string; why: string }[] = [
 const runs = recorded as unknown as Record<string, RecordedRun>;
 
 export const DEMO_SAMPLES: DemoSample[] = ORDER.flatMap((o) => {
-  const testCase = TEST_CASES.find((t) => t.case_id === o.id);
+  const testCase = DEMO_CASES.find((t) => t.case_id === o.id);
   const run = runs[o.id];
   if (!testCase || !run) return [];
   return [
@@ -70,7 +72,7 @@ export const DEMO_SAMPLES: DemoSample[] = ORDER.flatMap((o) => {
       ...o,
       testCase,
       run,
-      documents: testCase.documents.map((d) => ({ name: d.file_name, url: `/demo-docs/${o.id}/${d.file_name}` })),
+      documents: testCase.documents.map((name) => ({ name, url: `/demo-docs/${o.id}/${name}` })),
     },
   ];
 });

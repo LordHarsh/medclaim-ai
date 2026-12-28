@@ -6,7 +6,7 @@ Decides health insurance claims from photos of the paperwork. A member uploads a
 
 ## A 60-second tour
 
-1. Open the [sample claims](https://medclaim-ai-six.vercel.app/demo). Pick "Clean consultation" and press **Run the claim**. You are watching a replay of a real run: the documents, what each agent extracted, each of the ten policy rules, the fraud score and the final message are exactly what the pipeline wrote to the database.
+1. Open the [sample claims](https://medclaim-ai-six.vercel.app/demo). Pick "Clean consultation" and press **Run the claim**. You are watching a replay of a real run: the documents, what each agent extracted, each of the ten policy rules, the fraud score and the final message are what the pipeline wrote to the database. Only names were changed: people, clinics, registration and bill numbers are made up, and the documents are simplified redrawings.
 2. Pick "Wrong documents". The pipeline stops after the first agent, tells the member which document is missing, and makes no decision.
 3. Pick "Dental, part cosmetic" for a partial approval decided line by line, and "Four claims in a day" for a claim that passes every policy rule and is still sent to a person.
 4. To run claims through the live system, create an account and open the [test runner](https://medclaim-ai-six.vercel.app/admin/eval). It submits any of the twelve test cases to SQS, shows the claim moving through the agents, and compares the result with what the case expects. One claim takes about a minute.
@@ -118,7 +118,7 @@ Notes on that run:
 ## What is not done
 
 - **A retry reruns the whole pipeline.** There is no checkpoint between agents, so a claim that failed at the fourth agent pays for the first three again.
-- **The admin pages are open to any signed-in user.** There is no operations role yet.
+- **The admin pages are open to any signed-in user.** Signed-out visitors are sent to sign in, but there is no operations role yet.
 - **Trace steps carry no per-step timings.** Durations go to Logfire; the stored trace only supports a total.
 - **Test coverage is partial.** The worker's unit tests (policy rules, fraud signals, the handler and its retry behaviour) run in CI before every deploy. The end-to-end pipeline test is not in the repository because its fixtures predate the current document format, and the web app has no committed tests.
 - **One policy.** The policy id is fixed at submission. The engine reads whatever config it is given, but nothing in the product lets you choose.
