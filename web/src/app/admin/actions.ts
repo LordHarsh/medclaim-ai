@@ -1,7 +1,10 @@
 "use server";
 
+import { requireAuth } from "@/lib/auth/session";
 import { query } from "@/lib/db";
 import type { ClaimRow } from "@/lib/types";
+
+// Every function here is a server action, which can be called without opening a page, so each checks the session.
 
 export interface DashboardClaim {
   claim_id: string;
@@ -35,6 +38,7 @@ export interface DashboardStats {
 }
 
 export async function getAllClaims(): Promise<DashboardClaim[]> {
+  await requireAuth();
   const rows = (await query(
     `SELECT claim_id, member_id, category, claimed_amount, treatment_date,
             hospital_name, status, decision, approved_amount, confidence_score,
@@ -68,6 +72,7 @@ export async function getAllClaims(): Promise<DashboardClaim[]> {
 }
 
 export async function getClaimById(claimId: string): Promise<DashboardClaim | null> {
+  await requireAuth();
   const rows = (await query(
     `SELECT claim_id, member_id, category, claimed_amount, treatment_date,
             hospital_name, status, decision, approved_amount, confidence_score,
@@ -103,6 +108,7 @@ export async function getClaimById(claimId: string): Promise<DashboardClaim | nu
 }
 
 export async function getDashboardStats(): Promise<DashboardStats> {
+  await requireAuth();
   const rows = await query(
     `SELECT
        COUNT(*)::int AS total,

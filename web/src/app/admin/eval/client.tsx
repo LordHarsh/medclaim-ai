@@ -11,7 +11,6 @@ import { ClaimResult } from "@/components/claim/claim-result";
 import { OUTCOME, categoryLabel, outcomeOf, stepStates, toClaim, type Outcome } from "@/components/claim/model";
 import { DocThumbs, PipelineTrack, StatusPill } from "@/components/claim/pieces";
 import { appNav } from "@/components/screens/nav";
-import { DEMO_SAMPLES } from "@/lib/demo/samples";
 
 type CaseStatus = "idle" | "running" | "polling" | "passed" | "failed" | "error";
 
@@ -375,8 +374,7 @@ function expectedOutcome(tc: TestCase): Outcome {
 function CaseDetail({ testCase: tc, state, onRun }: { testCase: TestCase; state: CaseState; onRun: () => void }) {
   const isRunning = state.status === "running" || state.status === "polling";
   const isDone = state.status === "passed" || state.status === "failed";
-  const images = DEMO_SAMPLES.find((s) => s.id === tc.case_id)?.documents ?? [];
-  const docs = tc.documents.map((d) => ({ name: d.file_name, url: images.find((i) => i.name === d.file_name)?.url }));
+  const docs = tc.documents.map((d) => ({ name: d.file_name }));
 
   return (
     <div className="space-y-4">
@@ -450,7 +448,6 @@ function CaseDetail({ testCase: tc, state, onRun }: { testCase: TestCase; state:
           <ClaimResult
             claim={toClaim({ ...state.outcome, category: tc.input.claim_category, claimed_amount: tc.input.claimed_amount })}
             audience="ops"
-            documents={images}
           />
         </>
       )}

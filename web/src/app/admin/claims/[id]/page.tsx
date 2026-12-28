@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { requireAuth } from "@/lib/auth/session";
 import { getClaimById } from "../../actions";
 import { AdminClaimView } from "@/components/screens/admin-claim-view";
 
@@ -14,6 +15,7 @@ interface PageProps {
 }
 
 export default async function ClaimDetailPage({ params }: PageProps) {
+  await requireAuth();
   const { id } = await params;
   const claim = await getClaimById(id);
 
