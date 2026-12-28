@@ -30,7 +30,7 @@ const OUTPUT_PATH = path.resolve(
   "../resources/test_documents_s3_keys.json"
 );
 
-// File ID counter — generates sequential IDs across all test cases
+// File ID counter, generates sequential IDs across all test cases
 let fileIdCounter = 1;
 
 function getContentType(filename) {

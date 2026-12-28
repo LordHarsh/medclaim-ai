@@ -2,7 +2,7 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 
-# --- Document Verification ---
+# Document Verification
 
 
 class DocumentClassification(BaseModel):
@@ -55,7 +55,7 @@ class DocumentVerificationOutput(BaseModel):
     confidence: float = 1.0
 
 
-# --- Document Extraction ---
+# Document Extraction
 
 
 class MedicineItem(BaseModel):
@@ -140,7 +140,7 @@ class ExtractionOutput(BaseModel):
     extraction_confidence: float = 0.9
 
 
-# --- Policy Engine ---
+# Policy Engine
 
 
 class ConditionClassification(BaseModel):
@@ -211,7 +211,7 @@ class PolicyOutput(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
-# --- Fraud Detection ---
+# Fraud Detection
 
 
 class FraudSignal(BaseModel):
@@ -233,7 +233,7 @@ class FraudOutput(BaseModel):
     signals: list[FraudSignal] = Field(default_factory=list)
 
 
-# --- Final Decision ---
+# Final Decision
 
 
 class FinalDecisionOutput(BaseModel):

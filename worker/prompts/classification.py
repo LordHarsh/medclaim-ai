@@ -34,7 +34,6 @@ def build_condition_classification_prompt(diagnosis: str, treatment: str, policy
     """
     specific_conditions = policy.waiting_periods.specific_conditions
 
-    # Build condition list lines
     condition_lines = []
     for condition_key, days in specific_conditions.items():
         description = _CONDITION_DESCRIPTIONS.get(condition_key, condition_key.replace("_", " ").title())

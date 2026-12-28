@@ -25,7 +25,6 @@ from prompts.extraction import (
 from core.state import ClaimState
 
 
-
 def _get(obj, key, default=None):
     """Get attribute from either dict or ORM object."""
     if isinstance(obj, dict):
@@ -209,7 +208,6 @@ def run_doc_extraction(state: ClaimState) -> dict:
             extraction.pharmacy_bill = data
             confidences.append(0.90)
 
-    # Calculate overall extraction confidence
     if confidences:
         extraction.extraction_confidence = sum(confidences) / len(confidences)
     else:

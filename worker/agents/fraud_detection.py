@@ -177,7 +177,7 @@ def _check_duplicate_claim(
     hospital_name: Optional[str],
     claim_history: list,
 ) -> Optional[FraudSignal]:
-    """Signal 8: Exact duplicate — same member, amount, date, provider."""
+    """Signal 8: Exact duplicate, same member, amount, date, provider."""
     for claim in claim_history:
         claim_date = _parse_date(claim.get("claim_date", claim.get("date")))
         claim_amount = float(claim.get("amount", 0))
@@ -207,7 +207,7 @@ def run_fraud_detection(state: ClaimState) -> dict:
     """
     Run fraud detection agent.
 
-    Fully deterministic — no LLM calls.
+    Fully deterministic, no LLM calls.
     Checks 8 fraud signals and computes a risk score.
     Thresholds are read from policy.fraud_thresholds config.
     """
@@ -263,17 +263,17 @@ def run_fraud_detection(state: ClaimState) -> dict:
     if signal:
         signals.append(signal)
 
+    # the claim's own history row is written before the worker runs; it is not a duplicate of itself
+    other_claims = [c for c in claim_history if str(c.get("claim_id")) != str(state.get("claim_id"))]
     signal = _check_duplicate_claim(
-        member_id, treatment_date, claimed_amount, hospital_name, claim_history
+        member_id, treatment_date, claimed_amount, hospital_name, other_claims
     )
     if signal:
         signals.append(signal)
 
-    # Calculate fraud score
     raw_score = sum(s.severity * s.weight for s in signals)
     fraud_score = min(1.0, raw_score / 2.5)
 
-    # Determine risk level
     if fraud_score >= 0.80:
         risk_level = "CRITICAL"
     elif fraud_score >= 0.50:

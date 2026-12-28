@@ -206,7 +206,7 @@ async function main() {
       // Skip if file already exists
       if (fs.existsSync(outputPath)) {
         console.log(
-          `[${current}/${totalDocs}] ${testCase.case_id}/${doc.file_id} — SKIPPED (already exists)`
+          `[${current}/${totalDocs}] ${testCase.case_id}/${doc.file_id}, SKIPPED (already exists)`
         );
         successCount++;
         continue;
@@ -224,10 +224,10 @@ async function main() {
         fs.writeFileSync(outputPath, imageBuffer);
 
         const fileSizeKB = (imageBuffer.length / 1024).toFixed(1);
-        console.log(`    SUCCESS — saved ${fileSizeKB} KB (${result.format})`);
+        console.log(`    SUCCESS, saved ${fileSizeKB} KB (${result.format})`);
         successCount++;
       } catch (error) {
-        console.error(`    FAILED — ${error.message.substring(0, 150)}`);
+        console.error(`    FAILED, ${error.message.substring(0, 150)}`);
         failCount++;
         failures.push({
           case_id: testCase.case_id,

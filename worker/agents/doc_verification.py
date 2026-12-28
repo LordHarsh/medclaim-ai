@@ -11,7 +11,6 @@ from prompts.verification import DOCUMENT_CLASSIFICATION_PROMPT, VERIFICATION_SY
 from core.state import ClaimState
 
 
-
 def _get(obj, key, default=None):
     """Get attribute from either dict or ORM object."""
     if isinstance(obj, dict):
@@ -130,14 +129,11 @@ def run_doc_verification(state: ClaimState) -> dict:
             )
         )
 
-    # Check for missing required types
     detected_types = [d.detected_type for d in doc_results]
     missing_types = [t for t in required_types if t not in detected_types]
 
-    # Check for unreadable documents
     unreadable_docs = [d for d in doc_results if not d.is_readable]
 
-    # Check patient name consistency
     names_found = [
         {"document_type": d.detected_type, "name": d.patient_name_found}
         for d in doc_results
@@ -154,7 +150,6 @@ def run_doc_verification(state: ClaimState) -> dict:
                 break
     patient_mismatch = PatientMismatch(detected=not names_are_consistent, names_found=names_found)
 
-    # Determine if should stop early
     should_stop_early = False
     early_stop_reason = None
     error_message = None
