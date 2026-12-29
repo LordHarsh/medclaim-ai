@@ -4,6 +4,8 @@ Decides health insurance claims from photos of the paperwork. A member uploads a
 
 **Try it:** https://medclaim-ai-six.vercel.app/demo (no account needed)
 
+https://github.com/user-attachments/assets/f45cf017-5541-4a70-9358-c1146578d675
+
 ## A 60-second tour
 
 1. Open the [sample claims](https://medclaim-ai-six.vercel.app/demo). Pick "Clean consultation" and press **Run the claim**. You are watching a replay of a real run: the documents, what each agent extracted, each of the ten policy rules, the fraud score and the final message are what the pipeline wrote to the database. Only names were changed: people, clinics, registration and bill numbers are made up, and the documents are simplified redrawings.
